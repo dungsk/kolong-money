@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>차트 점쟁이: 골든크로스가 뜨면 정말 오를까</title>
+<meta name="description" content="골든크로스, RSI, 신고가. 신호를 고르면 코스피 12년 동안 그 뒤에 몇 번 올랐는지 하나하나 세어 보여 줘요.">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/chart.html">
+<meta property="og:title" content="차트 점쟁이: 골든크로스가 뜨면 정말 오를까"><meta property="og:description" content="골든크로스, RSI, 신고가. 신호를 고르면 코스피 12년 동안 그 뒤에 몇 번 올랐는지 하나하나 세어 보여 줘요."><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/chart.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/img/chart-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tool.css">
+<script defer src="../kolong-arcade/kospi.js?v=13"></script>
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/post.js"></script>
+<script type="module" src="js/chart.js"></script>
+</head>
+<body class="stock chart" data-id="chart">
+<header class="cage"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a><h1>차트 점쟁이</h1>
+<p id="say" role="status"></p>
+<button type="button" id="stage" aria-label="점쟁이에게 다시 묻기"><img id="rider" src="sprites/front.webp" alt=""><svg id="hat" viewBox="0 0 200 120" aria-hidden="true"><path d="M18 96Q60 74 88 12q8-14 22-4 4 4 2 14-4 40 70 74Q100 122 18 96Z" fill="#6b3fd1" stroke="#1c1b22" stroke-width="6" stroke-linejoin="round"/><path d="M18 96Q100 72 182 96 100 122 18 96Z" fill="#ffd93b" stroke="#1c1b22" stroke-width="6" stroke-linejoin="round"/><path d="M96 44l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#ffd93b"/></svg><span id="table" aria-hidden="true"></span><span id="orb"><b id="orbV"></b></span></button></div></header>
+<main class="in">
+<section class="till" aria-label="신호 고르기">
+<p class="ask2">무슨 신호를 믿어 볼까?</p>
+<div class="pick" id="signs" role="group" aria-label="신호"></div>
+<p class="muted2" id="what"></p>
+<div class="seg" id="hz" role="group" aria-label="얼마 뒤"><button type="button" data-v="5">5일 뒤</button><button type="button" data-v="20" aria-pressed="true">20일 뒤</button><button type="button" data-v="60">60일 뒤</button></div>
+<p class="out"><span id="nowT"></span><b id="now"></b></p>
+<div class="duel" aria-hidden="true"><div><span>신호 뜬 날</span><i><em id="dA"></em></i><b id="dAv"></b></div><div><span>아무 날이나</span><i><em id="dB"></em></i><b id="dBv"></b></div></div>
+<p id="rest"></p>
+<div id="dots" role="group" aria-label="신호가 뜬 날 하나하나"></div>
+<p class="marks2"><span>올랐다</span><span>떨어졌다</span></p>
+<div id="one" hidden><b id="oneT"></b><canvas id="line" width="680" height="300" aria-hidden="true"></canvas></div>
+<button type="button" id="send">점괘 보내기</button>
+</section>
+<h2>골든크로스 62%, 아무 날이나 56%</h2>
+<p>골든크로스는 5일 평균선이 20일 평균선을 뚫고 올라가는 날이에요. 지난 12년 동안 코스피에서 87번 떴고, 20거래일 뒤에 54번 올라 있었어요. 62%예요. 열 번 중 여섯 번 맞으니 잘 맞히는 점쟁이처럼 보여요.</p>
+<p>그런데 눈 감고 아무 날이나 찍어도 56%였어요. 이 기간에 코스피가 꽤 올랐으니까 언제 샀든 오른 날이 더 많았던 거예요. 87번쯤 찍으면 운만으로도 45%에서 66%까지는 흔하게 나와요. 62%는 그 안에 있어요.</p>
+<h2>더 큰 골든크로스는 동전 던지기</h2>
+<p>20일선이 60일선을 뚫는 날은 더 믿을 만하다고들 해요. 세어 보니 26번 중 13번 올랐어요. 딱 절반이에요. 여기 있는 신호 아홉 개를 5일, 20일, 60일 뒤로 다 세어 봤는데 운으로 설명할 수 없는 건 하나도 없었어요.</p>
+<p>반대도 봐 두세요. 하루에 3% 넘게 떨어진 날은 무서워서 팔고 싶은데, 20일 뒤에 오른 게 73번 중 48번이었어요. 66%예요. 이것도 운의 범위 안이지만, 무섭다고 파는 게 정답도 아니었어요.</p>
+<h2>차트가 쓸모없다는 말은 아니다</h2>
+<p>여기서 센 건 코스피 지수 하나, 신호 하나, 사고 나서 며칠 뒤 종가뿐이에요. 종목이 다르거나 여러 신호를 같이 쓰면 결과도 달라질 수 있어요. 다만 누가 신호 하나를 보여 주면서 70% 맞는다고 하면 물어보세요. 몇 번 중에 70%예요? 아무 날이나 사면 몇 %였어요?</p>
+</main>
+<section class="quiz" id="quiz" data-right="1"><div class="in"><h2>골든크로스 뒤에 62% 올랐다는 말을 들었다. 먼저 물어볼 것은?</h2><div class="picks"><button type="button" data-k="0">지금 골든크로스인 종목</button><button type="button" data-k="1">아무 날이나 샀을 때는 몇 %인지</button><button type="button" data-k="2">몇 % 먹고 팔면 되는지</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">비교할 숫자가 있어야 62%가 높은지 알 수 있어요. 코스피는 아무 날이나 사도 20일 뒤에 56%가 올라 있었어요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#stock"><b>어깨 걸어~ 한 판</b><span>점쟁이보다 잘 맞히는지 실제 캔들로 겨뤄 봐요</span></a><a class="next stock" href="tendays.html"><small>다음 글</small><b>12년 중에 딱 열흘을 쉬었더니</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> 코스피 하루 종가, 2014년 9월 30일부터 2026년 12월 18일까지. 네이버 금융에서 받아 한국거래소 자료와 맞춰 봤어요. 평균선은 종가 평균, RSI는 14일 동안 오른 폭과 내린 폭을 그대로 더한 방식이에요. 신고가는 앞선 120거래일보다 높은 첫날이에요. 운의 범위는 눈 감고 같은 횟수를 찍었을 때 스무 번 중 열아홉 번이 들어가는 폭이고, 날짜가 서로 겹치는 걸 치면 실제로는 더 넓어요. 배당과 세금과 수수료는 뺐어요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

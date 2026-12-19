@@ -115,3 +115,27 @@ export function lottoRank(mine, win, bonus) { const n = mine.filter(x => win.inc
 export function lottoPick(rnd, n = 6) { const a = []; while (a.length < n) { const x = 1 + Math.floor(rnd() * 45); if (!a.includes(x)) a.push(x); } return a; }
 // weeks until the first rank 1, playing the same number of games every week. r: one random number, 0 to 1
 export function lottoWait(games, r) { return Math.max(1, Math.ceil(Math.log(1 - r) / (games * Math.log(1 - 1 / LOTTO.ALL)))); }
+// Chart signals on daily closes: the days each one appeared, from day SIGN_FROM on (the longest one looks back half a year)
+export const SIGN_FROM = 130;
+export function signDays(c, dates, id) {
+  const mean = (i, k) => { let s = 0; for (let j = i - k + 1; j <= i; j++) s += c[j]; return s / k; };
+  const rsi = i => { let u = 0, d = 0; for (let j = i - 13; j <= i; j++) { const x = c[j] - c[j - 1]; if (x > 0) u += x; else d -= x; } return 100 * u / (u + d || 1); };
+  const cross = (a, b, up) => i => { const was = mean(i - 1, a) - mean(i - 1, b), now = mean(i, a) - mean(i, b); return up ? was <= 0 && now > 0 : was >= 0 && now < 0; };
+  const SIGN = {
+    gold: cross(5, 20, true), gold60: cross(20, 60, true), dead: cross(5, 20, false),
+    cold: i => rsi(i) < 30 && rsi(i - 1) >= 30, hot: i => rsi(i) > 70 && rsi(i - 1) <= 70,
+    red5: i => [0, 1, 2, 3, 4].every(k => c[i - k] < c[i - k - 1]) && c[i - 5] >= c[i - 6],
+    high: i => { const top = (a, b) => Math.max(...c.slice(a, b)); return c[i] > top(i - 120, i) && c[i - 1] <= top(i - 121, i - 1); },
+    crash: i => c[i] / c[i - 1] < .97,
+    friday: i => { const d = dates[i]; return new Date(Math.floor(d / 10000), Math.floor(d / 100) % 100 - 1, d % 100).getDay() === 5; },
+    any: () => true,
+  };
+  const out = []; for (let i = SIGN_FROM; i < c.length; i++) if (SIGN[id](i)) out.push(i); return out;
+}
+// how often the close was higher h trading days later
+export function signOdds(c, at, h) {
+  const rows = at.filter(i => i + h < c.length).map(i => ({ i, rise: c[i + h] / c[i] - 1 })), up = rows.filter(r => r.rise > 0).length;
+  return { n: rows.length, up, share: up / rows.length, mean: rows.reduce((a, r) => a + r.rise, 0) / rows.length, rows };
+}
+// picking n days blindly strays this far from the usual share 19 times out of 20
+export const luck = (n, share) => 2 * Math.sqrt(share * (1 - share) / n);

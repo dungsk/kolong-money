@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man, loanMonthly, loanAfter, leaks, depositBack, quitRun } from '../js/core.js';
+import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man, loanMonthly, loanAfter, leaks, depositBack, quitRun, aptScore } from '../js/core.js';
 
 const ARCADE = new URL('../../kolong-arcade/', import.meta.url), here = existsSync(new URL('kospi.js', ARCADE));
 const page = n => readFileSync(new URL(`../${n}.html`, import.meta.url), 'utf8');
@@ -85,4 +85,9 @@ test('the can page says what its own calculator says', () => {
 test('the quit page says what its own calculator says', () => {
   const from = Object.fromEntries([...page('quit').matchAll(/id="(q\w)" min="[^"]+" max="[^"]+" step="[^"]+" value="([^"]+)"/g)].map(m => [m[1], +m[2]])), me = { cash: from.qc, wage: from.qw, years: from.qy, spend: from.qs, income: from.qi }, d = x => Math.floor(quitRun({ ...me, ...x }).days);
   has('quit', '약 ' + man(quitRun(me).sev), d() + '일을 버텨요', d({ spend: me.spend - 10 }) + '일로 ' + (d({ spend: me.spend - 10 }) - d()) + '일이 늘어요', d({ cash: me.cash + 100 }) + '일이에요');
+});
+test('the housing score page says what its own calculator says', () => {
+  const full = { home: 15, family: 0, save: 16, spouse: 0 }, r = aptScore(full); has('apt', `${r.home}점, ${r.family}점, ${r.save}점을 더하면 ${r.total}점`, `15년을 채워도 ${r.total}층`);
+  const top = aptScore({ home: 15, family: 6, save: 16, spouse: 0 }); has('apt', `기간 ${top.home}점, 부양가족 ${top.family}점, 청약통장 ${top.save}점`);
+  const a = { home: 3, family: 1, save: 5, spouse: 0 }; has('apt', `한 해에 ${aptScore({ ...a, home: 4, save: 6 }).total - aptScore(a).total}점`);
 });

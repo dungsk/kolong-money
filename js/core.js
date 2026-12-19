@@ -59,6 +59,12 @@ export function loanAfter(loan, pct, years, months) {
   for (let i = 0; i < months; i++) { const t = owed * pct / 1200; interest += t; owed -= pay - t; }
   return { paid: pay * months, interest, owed };
 }
+// the score table of the housing supply rules, annex 1 (2024-12-18). home: full years without a home, -1 when the count has not started (under 30 and never married).
+// family: 0 to 6. save: 0 under 6 months, 1 under a year, then full years + 1. spouse: 0 none, 1 under a year, 2 under two, 3 two or more (half of it counts, 3 points at most)
+export function aptScore({ home, family, save, spouse }) {
+  const s = { home: home < 0 ? 0 : Math.min(32, 2 + 2 * home), family: 5 + 5 * Math.min(6, family), save: Math.min(17, Math.min(17, save + 1) + spouse) };
+  return { ...s, total: s.home + s.family + s.save };
+}
 // after quitting, in units of 10,000 won. sev: 30 days of the average daily wage for every year, only after a full year. days: until nothing is left
 export function quitRun({ cash, wage, years, spend, income }) {
   const sev = years >= 1 ? wage * 12 / 365 * 30 * years : 0, out = (spend - income) * 12 / 365;

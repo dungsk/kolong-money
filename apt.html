@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>청약 가점 계산기: 84점 아파트, 나는 몇 층일까</title>
+<meta name="description" content="집 없이 지낸 기간, 가족 수, 청약통장을 넣으면 내 가점이 나와요. 점수만큼 코롱이가 아파트를 올라가요.">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/apt.html">
+<meta property="og:title" content="청약 가점 계산기: 84점 아파트, 나는 몇 층일까"><meta property="og:description" content="집 없이 지낸 기간, 가족 수, 청약통장을 넣으면 내 가점이 나와요. 점수만큼 코롱이가 아파트를 올라가요."><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/apt.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/img/apt-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tool.css">
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/post.js"></script>
+<script type="module" src="js/apt.js"></script>
+</head>
+<body class="home apt" data-id="apt">
+<header class="cage"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a><h1>청약 가점 계산기</h1>
+<p id="say" role="status"></p>
+<button type="button" id="stage" aria-label="코롱이에게 말 걸기"><span id="tower"><span id="lit"></span></span><span id="gondola"><img id="rider" src="sprites/main.webp" alt=""><b id="floor"></b></span></button></div></header>
+<main class="in">
+<section class="till" aria-label="계산기">
+<p class="out"><span>내 가점</span><b id="now"></b></p>
+<p id="gain"></p><p id="rest"></p>
+<div class="knobs">
+<label for="ah">집 없이 지낸 기간 <b id="ahP"></b></label><input type="range" id="ah" min="-1" max="15" step="1" value="4">
+<p class="small tip">30번째 생일부터 세요. 그 전에 결혼했다면 혼인신고한 날부터예요. 집을 판 적이 있으면 판 날부터 세요.</p>
+<label for="af">부양가족 (나는 빼고) <b id="afP"></b></label><input type="range" id="af" min="0" max="6" step="1" value="1">
+<label for="as">내 청약통장 <b id="asP"></b></label><input type="range" id="as" min="0" max="16" step="1" value="7"></div>
+<p class="ask2">배우자 청약통장</p>
+<div class="seg" id="ap" role="group" aria-label="배우자 청약통장"><button type="button" data-v="0" aria-pressed="true">없음</button><button type="button" data-v="1">1년 미만</button><button type="button" data-v="2">1년 이상</button><button type="button" data-v="3">2년 이상</button></div>
+<button type="button" id="send">내 층수 보내기</button>
+<p class="small">넣은 값은 저장하지 않아요.</p>
+</section>
+<h2>혼자 살면 15년을 채워도 54층</h2>
+<p>84점은 세 칸으로 나뉘어요. 집 없이 지낸 기간 32점, 부양가족 35점, 청약통장 17점. 기간과 통장은 15년이면 꽉 차요. 그런데 부양가족이 없으면 그 칸은 5점에서 멈춰요. 32점, 5점, 17점을 더하면 54점이에요.</p>
+<p>그래서 혼자 산다면 가점이 아니라 추첨으로 뽑는 물량을 같이 보는 게 좋아요. 공고문에 몇 %를 추첨으로 뽑는지 나와 있어요.</p>
+<h2>가만히 있어도 한 해에 3점</h2>
+<p>집 없이 1년을 더 지내면 2점, 통장이 한 살 더 먹으면 1점이에요. 통장은 일찍 만든 사람이 이겨요. 배우자 통장도 절반으로 쳐서 3점까지 더해 주지만, 내 통장과 합쳐 17점을 넘지는 못해요. 어릴 때 만든 통장이라면 미성년자였던 기간은 5년까지만 쳐 줘요.</p>
+<h2>가족 한 명에 5점, 대신 깐깐하게 센다</h2>
+<p>배우자는 따로 살아도 들어가요. 자녀는 결혼하지 않았고 나와 같은 등본에 있어야 해요. 30살이 넘은 자녀라면 1년 넘게 같은 등본이어야 하고요. 부모님은 내가 세대주이고 3년 넘게 계속 같은 등본에 있을 때만 들어가요. 두 분 중 한 분이라도 집이 있으면 두 분 다 빠져요.</p>
+<h2>1점 올려 적으면 0점이 된다</h2>
+<p>가점은 내가 직접 계산해서 넣어요. 틀린 점수로 뽑히면 나중에 서류를 맞춰 볼 때 당첨이 취소될 수 있어요. 신청하기 전에 <a href="https://www.applyhome.co.kr" rel="noopener">청약홈</a>에서 다시 계산하고, 등본과 통장 가입일을 나란히 놓고 확인하세요.</p>
+</main>
+<section class="quiz" id="quiz" data-right="1"><div class="in"><h2>혼자 사는 사람이 15년 동안 집 없이 지내고 청약통장도 15년을 부었다. 가점은 몇 점일까?</h2><div class="picks"><button type="button" data-k="0">49점</button><button type="button" data-k="1">54점</button><button type="button" data-k="2">84점</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">54점이에요. 기간 32점과 통장 17점은 꽉 찼지만, 부양가족이 없으면 그 칸은 35점 중에 5점이거든요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#tower"><b>코롱이 탑 쌓기 한 판</b><span>84층은 못 가도 코롱이는 쌓을 수 있어요</span></a><a class="next home" href="loan.html"><small>다음 글</small><b>영끌 계산기: 대출 갚고 나면 치킨이 몇 마리 남을까</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> <a href="https://www.law.go.kr/법령/주택공급에관한규칙" rel="noopener">주택공급에 관한 규칙</a> 별표 1 가점제 적용기준(2024년 12월 18일 개정)의 점수표를 그대로 옮겼어요. 민영주택 일반공급 기준이에요. 집이 있는 세대는 1순위 가점제에서 빠져요. 특별공급과 공공분양은 뽑는 방법이 달라요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

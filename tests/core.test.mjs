@@ -1,7 +1,7 @@
 // npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks, depositBack, quitRun, moneyType } from '../js/core.js';
+import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks, depositBack, quitRun, aptScore, moneyType } from '../js/core.js';
 
 test('up and down by the same percent leaves less than before, and twice the move leaves much less', () => {
   const r = swing(10, 2); // 100 -> 110 -> 99, 100 -> 120 -> 96
@@ -79,4 +79,11 @@ test('my deposit comes after the bank and the earlier tenants', () => {
 test('days after quitting: no severance before a full year, forever when more comes in than goes out', () => {
   const me = { cash: 365, wage: 365, years: .5, spend: 365, income: 0 }; assert.deepEqual([quitRun(me).sev, Math.round(quitRun(me).days * 100) / 100], [0, 30.42]); // one month
   assert.equal(quitRun({ ...me, years: 1 }).sev, 360); assert.equal(quitRun({ ...me, years: 2.5 }).sev, 900); assert.equal(quitRun({ ...me, income: 365 }).days, Infinity); assert.equal(quitRun({ ...me, cash: 0 }).days, 0);
+});
+test('the housing score, copied from annex 1 of the rules', () => {
+  const at = o => aptScore({ home: 0, family: 0, save: 0, spouse: 0, ...o });
+  assert.deepEqual([-1, 0, 1, 7, 8, 14, 15].map(home => at({ home }).home), [0, 2, 4, 16, 18, 30, 32]); assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(family => at({ family }).family), [5, 10, 15, 20, 25, 30, 35]);
+  // under 6 months 1, under a year 2, 1 year 3, 7 years 9, 8 years 10, 14 years 16, 15 years 17
+  assert.deepEqual([0, 1, 2, 8, 9, 15, 16].map(save => at({ save }).save), [1, 2, 3, 9, 10, 16, 17]); assert.equal(at({ home: 15, family: 6, save: 16 }).total, 84);
+  assert.equal(at({ save: 5, spouse: 3 }).save, 9); assert.equal(at({ save: 15, spouse: 3 }).save, 17, 'never over 17 together');
 });

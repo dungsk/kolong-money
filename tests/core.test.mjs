@@ -1,7 +1,7 @@
 // npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks, depositBack, moneyType } from '../js/core.js';
+import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks, depositBack, quitRun, moneyType } from '../js/core.js';
 
 test('up and down by the same percent leaves less than before, and twice the move leaves much less', () => {
   const r = swing(10, 2); // 100 -> 110 -> 99, 100 -> 120 -> 96
@@ -75,4 +75,8 @@ test('nine answers, three for each side of me, make one of eight types', () => {
 test('my deposit comes after the bank and the earlier tenants', () => {
   const home = { price: 30000, bank: 10000, prev: 5000, mine: 10000 };
   assert.deepEqual(depositBack({ ...home, at: 1 }), { got: 10000, lost: 0, need: 25000 / 30000 }); assert.equal(depositBack({ ...home, at: .7 }).got, 6000); assert.equal(depositBack({ ...home, at: .4 }).got, 0);
+});
+test('days after quitting: no severance before a full year, forever when more comes in than goes out', () => {
+  const me = { cash: 365, wage: 365, years: .5, spend: 365, income: 0 }; assert.deepEqual([quitRun(me).sev, Math.round(quitRun(me).days * 100) / 100], [0, 30.42]); // one month
+  assert.equal(quitRun({ ...me, years: 1 }).sev, 360); assert.equal(quitRun({ ...me, years: 2.5 }).sev, 900); assert.equal(quitRun({ ...me, income: 365 }).days, Infinity); assert.equal(quitRun({ ...me, cash: 0 }).days, 0);
 });

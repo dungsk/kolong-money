@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>사표 계산기: 지금 그만두면 며칠 버틸 수 있을까</title>
+<meta name="description" content="모아 둔 돈, 퇴직금, 한 달 쓰는 돈을 넣으면 백수로 버틸 수 있는 날이 나와요. 날이 짧아지면 바다에 지느러미가 보여요.">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/quit.html">
+<meta property="og:title" content="사표 계산기: 지금 그만두면 며칠 버틸 수 있을까"><meta property="og:description" content="모아 둔 돈, 퇴직금, 한 달 쓰는 돈을 넣으면 백수로 버틸 수 있는 날이 나와요. 날이 짧아지면 바다에 지느러미가 보여요."><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/quit.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/img/quit-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tool.css">
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/post.js"></script>
+<script type="module" src="js/quit.js"></script>
+</head>
+<body class="save sea" data-id="quit">
+<header class="cage"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a><h1>사표 계산기</h1>
+<p id="say" role="status"></p>
+<button type="button" id="stage" aria-label="코롱이에게 말 걸기"><svg id="back" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46Q50 16 100 46T200 46T300 46T400 46T500 46T600 46T700 46T800 46T900 46T1000 46T1100 46T1200 46V300H0Z"/></svg><svg id="fin" viewBox="0 0 90 70" aria-hidden="true"><path d="M6 70C18 34 40 8 72 4C64 26 68 50 84 70Z"/></svg><span id="raft"><svg viewBox="0 0 400 120" aria-hidden="true"><rect x="6" y="20" width="388" height="84" rx="42" fill="#ff8fae" stroke="#1c1b22" stroke-width="8"/><path d="M70 24V100M150 20V104M250 20V104M330 24V100" stroke="#fff" stroke-width="22"/><rect x="6" y="20" width="388" height="84" rx="42" fill="none" stroke="#1c1b22" stroke-width="8"/></svg><img id="rider" src="sprites/lying.webp" alt=""></span><svg id="front" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q50 60 100 30T200 30T300 30T400 30T500 30T600 30T700 30T800 30T900 30T1000 30T1100 30T1200 30V220H0Z"/></svg></button></div></header>
+<main class="in">
+<section class="till" aria-label="계산기">
+<p class="out"><span>백수로</span><b id="now"></b></p>
+<p id="gain"></p><p id="rest"></p>
+<div class="knobs">
+<label for="qc">모아 둔 돈 <b id="qcP"></b></label><input type="range" id="qc" min="0" max="10000" step="50" value="1000">
+<label for="qw">한 달 월급 (세금 떼기 전) <b id="qwP"></b></label><input type="range" id="qw" min="100" max="1000" step="10" value="300">
+<label for="qy">이 회사에서 일한 기간 <b id="qyP"></b></label><input type="range" id="qy" min="0" max="30" step="0.5" value="3">
+<label for="qs">한 달에 쓰는 돈 <b id="qsP"></b></label><input type="range" id="qs" min="30" max="800" step="10" value="180">
+<label for="qi">그만둬도 들어오는 돈 <b id="qiP"></b></label><input type="range" id="qi" min="0" max="500" step="10" value="0"></div>
+<button type="button" id="send">내 백수 가능일 보내기</button>
+<p class="small">퇴직금은 어림한 값이고 세금은 안 뺐어요. 넣은 값은 저장하지 않아요. 사장님한테도 안 알려요.</p>
+</section>
+<h2>미리 보는 백수 일기</h2>
+<ol id="diary"></ol>
+<h2>퇴직금은 한 달 치 월급 곱하기 일한 햇수쯤</h2>
+<p>1년 넘게 일했다면 퇴직금이 나와요. 마지막 석 달 임금으로 하루 평균을 내고, 그 30일 치를 일한 햇수만큼 곱해요. 한 달에 300만 원을 받으며 3년을 일했다면 약 888만 원이에요. 일주일에 15시간을 못 채우고 일했다면 빠질 수 있어요.</p>
+<h2>내가 던진 사표에는 실업급여가 잘 안 붙는다</h2>
+<p>스스로 그만두면 실업급여를 못 받는 게 원칙이에요. 예외는 있어요. 월급이 밀렸거나, 괴롭힘이 있었거나, 회사가 옮겨서 출퇴근이 왕복 3시간을 넘게 됐다면 고용센터에 물어볼 만해요. 이유를 보여 줄 자료가 있어야 해요. 그래서 이 계산기는 실업급여를 0원으로 쳐요.</p>
+<h2>회사가 내 주던 돈이 나한테 온다</h2>
+<p>건강보험료는 회사가 절반을 내고 있었어요. 그만두면 지역가입자로 바뀌어서 고지서가 새로 와요. 갑자기 많이 나왔다면 임의계속가입을 찾아보세요. 회사에 다닐 때 기준으로 최대 36개월까지 낼 수 있어요. 대신 첫 고지서의 납부 기한에서 두 달이 지나기 전에 신청해야 해요.</p>
+<h2>하루를 사는 값</h2>
+<p>처음에 넣어 둔 값이면 318일을 버텨요. 한 달에 10만 원을 덜 쓰면 337일로 19일이 늘어요. 100만 원을 더 모아도 335일이에요. 사표를 품고 있다면 덜 쓰는 연습이 먼저예요.</p>
+</main>
+<section class="quiz" id="quiz" data-right="1"><div class="in"><h2>월급 300만 원으로 3년을 일하고 그만둔다. 퇴직금은 대략 얼마일까?</h2><div class="picks"><button type="button" data-k="0">300만 원</button><button type="button" data-k="1">900만 원</button><button type="button" data-k="2">1,800만 원</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">900만 원쯤이에요. 1년 일할 때마다 30일 치 평균임금이 쌓여서, 한 달 치 월급에 일한 햇수를 곱한 값과 비슷해요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#sneak"><b>몰래 딴짓하기 한 판</b><span>그만두기 전까지는 김부장 몰래 놀아요</span></a><a class="next save" href="leak.html"><small>다음 글</small><b>줄줄 계산기: 내 월급은 1년에 얼마나 샐까</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> 퇴직금은 <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/999/3-2-1-8/parsed/content.view.html" rel="noopener">찾기쉬운 생활법령정보</a>와 <a href="https://www.moel.go.kr/faq/faqView.do?seqRepeat=89" rel="noopener">고용노동부 FAQ</a>, 실업급여는 <a href="https://www.law.go.kr/법령/고용보험법" rel="noopener">고용보험법</a> 제58조와 시행규칙 별표 2, 건강보험은 <a href="https://www.nhis.or.kr/static/alim/paper/oldpaper/202212/sub/18.html" rel="noopener">국민건강보험공단</a>. 버티는 날은 직접 계산했어요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

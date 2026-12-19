@@ -59,6 +59,11 @@ export function loanAfter(loan, pct, years, months) {
   for (let i = 0; i < months; i++) { const t = owed * pct / 1200; interest += t; owed -= pay - t; }
   return { paid: pay * months, interest, owed };
 }
+// after quitting, in units of 10,000 won. sev: 30 days of the average daily wage for every year, only after a full year. days: until nothing is left
+export function quitRun({ cash, wage, years, spend, income }) {
+  const sev = years >= 1 ? wage * 12 / 365 * 30 * years : 0, out = (spend - income) * 12 / 365;
+  return { sev, days: out > 0 ? (cash + sev) / out : Infinity };
+}
 // a home sold at this share of its price. The bank and earlier tenants are paid before me. need: the share that has to come in before I lose nothing
 export function depositBack({ price, bank, prev, mine, at }) {
   const got = Math.max(0, Math.min(mine, price * at - bank - prev));

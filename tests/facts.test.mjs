@@ -1,0 +1,51 @@
+// Every number an article states about KOSPI is computed again from the arcade's real closes and looked for in the page.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { riseNeeded } from '../js/core.js';
+
+const ARCADE = new URL('../../kolong-arcade/', import.meta.url), here = existsSync(new URL('kospi.js', ARCADE));
+const page = n => readFileSync(new URL(`../${n}.html`, import.meta.url), 'utf8');
+const has = (n, ...words) => { const h = page(n).replace(/<[^>]+>/g, ''); for (const w of words) assert.ok(h.includes(w), `${n}.html should say "${w}" (recomputed from kospi.js)`); };
+const num = n => Math.round(n).toLocaleString('ko-KR'), pct = (a, b) => Math.round(a / b * 100) + '%';
+
+test('KOSPI numbers in the articles match the data', { skip: !here && 'kolong-arcade is not next to this folder' }, () => {
+  const K = new Function(readFileSync(new URL('kospi.js', ARCADE), 'utf8') + ';return KOSPI')();
+  const I = createRequire(import.meta.url)('../../kolong-arcade/invest.js');
+  const c = K.map(b => b[4]), at = d => K.findIndex(b => b[0] === d), DAYS = 750, ids = I.RUNNERS.map(r => r.id);
+
+  const a = at(20260130), z = at(20261207);
+  has('flat', num(c[a]), '-' + Math.round(100 - I.race(c, a, z - a).lev.at(-1)) + '%', '71만 원'); assert.equal(num(c[a]), num(c[z]));
+
+  const n = { all: 0, parts: 0, down: 0, downParts: 0, up: 0, upParts: 0 }, win = {}, last = {}, worst = {};
+  for (const i of ids) { win[i] = last[i] = 0; worst[i] = []; }
+  for (let f = 119; f + DAYS < c.length; f++) {
+    const r = I.race(c, f, DAYS), e = Object.fromEntries(ids.map(i => [i, r[i].at(-1)])), v = Object.values(e), p = e.parts > e.hold ? 1 : 0;
+    n.all++; n.parts += p; if (e.hold < 100) { n.down++; n.downParts += p; } else { n.up++; n.upParts += p; }
+    for (const i of ids) { if (e[i] === Math.max(...v)) win[i]++; if (e[i] === Math.min(...v)) last[i]++; worst[i].push(I.worst(r[i])); }
+  }
+  const mid = i => Math.round(worst[i].sort((x, y) => x - y)[n.all >> 1] * 100) + '%';
+  has('race', num(n.all) + '번', ...ids.map(i => { const name = I.RUNNERS.find(r => r.id === i).name; return `${name}${pct(last[i], n.all)}${pct(win[i], n.all)}`; }));
+  assert.equal(last.hold, 0); assert.ok(worst.lev.sort((x, y) => x - y)[n.all >> 1] > .59);
+  has('split', num(n.all) + '번', pct(n.parts, n.all), pct(n.downParts, n.down), pct(n.upParts, n.up), mid('hold'), mid('parts'));
+
+  const top = c[at(20260622)], low = c[at(20261125)], end = c.at(-1);
+  assert.equal(top, Math.max(...c)); assert.equal(K.at(-1)[0], 20261218);
+  has('half', num(top), num(low), pct(top - low, top), '+' + Math.round(riseNeeded((1 - low / top) * 100)) + '%', num(end), Math.round(riseNeeded((1 - end / top) * 100)) + '%', ...[20, 30, 70].map(x => Math.round(riseNeeded(x)) + '%'));
+
+  const m = c.slice(1).map((x, i) => [x / c[i], i + 1]).sort((x, y) => y[0] - x[0]), good = m.slice(0, 10), bad = m.slice(-10), all = c.at(-1) / c[0] * 100;
+  const without = s => Math.round(s.reduce((v, x) => v / x[0], all));
+  for (const v of [Math.round(all), without(good), without(bad)]) assert.ok(page('tendays').includes(`data-v="${v}"`), 'tendays.html button ' + v);
+  const near = good.filter(g => bad.some(b => Math.abs(b[1] - g[1]) <= 10)).length, move = d => (Math.abs(c[at(d)] / c[at(d) - 1] - 1) * 100).toFixed(1) + '%';
+  has('tendays', num(m.length) + '일', `${near}일은`, move(20260728), move(20260731), move(20260304), move(20260305));
+});
+
+test('every article has one question with one right answer, a source and a date', () => {
+  for (const f of readdirSync(new URL('..', import.meta.url)).filter(f => f.endsWith('.html') && !/^(index|about)/.test(f))) {
+    const h = page(f.slice(0, -5)), right = +h.match(/data-right="(\d)"/)[1];
+    assert.equal(h.match(/data-k="/g).length, 3, f); assert.ok(right < 3, f);
+    assert.match(h, /어디서 봤냐면/, f); assert.match(h, /확인한 날: \d{4}년/, f); assert.match(h, /투자 권유나 법률 상담이 아니에요/, f);
+    assert.ok(page('index').includes(`href="${f}"`), 'index.html does not list ' + f);
+  }
+});

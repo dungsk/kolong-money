@@ -1,7 +1,7 @@
 // npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks } from '../js/core.js';
+import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks, moneyType } from '../js/core.js';
 
 test('up and down by the same percent leaves less than before, and twice the move leaves much less', () => {
   const r = swing(10, 2); // 100 -> 110 -> 99, 100 -> 120 -> 96
@@ -65,4 +65,10 @@ test('a loan paid back evenly', () => {
 test('small leaks in a month, prices in won, the answer in units of 10,000 won', () => {
   const list = [{ won: 4500, n: 20, shut: true }, { won: 20000, n: 4, shut: false }, { won: 3500, n: 0, shut: false }];
   assert.deepEqual(leaks(list), { all: 17, kept: 9, open: 8 }); assert.deepEqual(leaks([]), { all: 0, kept: 0, open: 0 });
+});
+test('nine answers, three for each side of me, make one of eight types', () => {
+  assert.deepEqual(moneyType([0, 0, 0, 0, 0, 0, 0, 0, 0]), { id: 0, score: [0, 0, 0] });
+  assert.deepEqual(moneyType([1, 0, 0, 1, 0, 1, 0, 0, 1]), { id: 5, score: [2, 0, 2] }, 'calm, for myself, tomorrow');
+  assert.equal(moneyType([1, 1, 1, 1, 1, 1, 1, 1, 1]).id, 7); const seen = new Set();
+  for (let i = 0; i < 512; i++) seen.add(moneyType([...i.toString(2).padStart(9, '0')].map(Number)).id); assert.equal(seen.size, 8);
 });

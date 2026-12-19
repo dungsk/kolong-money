@@ -75,3 +75,6 @@ test('the leak page says what its own calculator says', async () => {
   assert.equal(START.length, 6); const y10 = grow(9, 3, 10)[10];
   has('leak', `${Math.floor(all)}만 ${num(all * 10 % 10 * 1000)}원`, man(9), man(108), man(y10.paid), man(y10.total));
 });
+test('the type test: ten years from 500 to 1,000', () => {
+  has('type', (100 * (2 ** (1 / 10) - 1)).toFixed(1) + '%', (72 / 10).toFixed(1));
+});

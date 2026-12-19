@@ -64,6 +64,11 @@ export function leaks(list) {
   const sum = a => a.reduce((s, l) => s + l.won * l.n, 0) / 10000, all = sum(list), kept = sum(list.filter(l => l.shut));
   return { all, kept, open: all - kept };
 }
+// the type test. answers: 0 or 1, the three sides of me (hot or calm, me or others, today or tomorrow) take turns. score: how many 1s on each side
+export function moneyType(answers) {
+  const score = [0, 1, 2].map(k => answers.filter((a, i) => i % 3 === k && a).length);
+  return { id: score.reduce((s, n) => s * 2 + (n > 1 ? 1 : 0), 0), score };
+}
 export function man(n) { // n is in units of 10,000 won
   const v = Math.round(n), eok = Math.floor(v / 10000), rest = v % 10000;
   return v ? [eok && eok + '억', rest && rest.toLocaleString('ko-KR') + '만'].filter(Boolean).join(' ') + ' 원' : '0원';

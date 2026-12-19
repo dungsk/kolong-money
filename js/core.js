@@ -102,3 +102,16 @@ export function man(n) { // n is in units of 10,000 won
 
 // what the desk (kolong-desk) collects from localStorage 'kolong-quiz' and asks again 3 days later
 export const quizCard = (p, today) => ({ key: 'money:' + p.id, title: p.title, q: p.q, a: p.a, url: p.url, at: today });
+// Lotto 6/45, one game 1,000 won. WAYS[r]: how many of the 8,145,060 tickets win rank r. Half of the sales goes to prizes; ranks 4 and 5 are fixed,
+// the rest is split 75, 12.5 and 12.5 percent. PRIZE is what one winning ticket gets on average under those rules, before tax.
+export const LOTTO = (() => {
+  const ALL = 8145060, WAYS = [0, 1, 6, 228, 11115, 182780], rest = ALL * 500 - 50000 * WAYS[4] - 5000 * WAYS[5];
+  return { ALL, WAYS, PRIZE: [0, rest * .75, rest * .125 / WAYS[2], rest * .125 / WAYS[3], 50000, 5000] };
+})();
+// 22% of a prize over 2 million won, 33% of the part above 300 million
+export const lottoNet = p => p <= 2000000 ? p : p - Math.min(p, 3e8) * .22 - Math.max(0, p - 3e8) * .33;
+// one week: my numbers, the six winning ones, the bonus
+export function lottoRank(mine, win, bonus) { const n = mine.filter(x => win.includes(x)).length; return n === 6 ? 1 : n === 5 ? (mine.includes(bonus) ? 2 : 3) : n === 4 ? 4 : n === 3 ? 5 : 0; }
+export function lottoPick(rnd, n = 6) { const a = []; while (a.length < n) { const x = 1 + Math.floor(rnd() * 45); if (!a.includes(x)) a.push(x); } return a; }
+// weeks until the first rank 1, playing the same number of games every week. r: one random number, 0 to 1
+export function lottoWait(games, r) { return Math.max(1, Math.ceil(Math.log(1 - r) / (games * Math.log(1 - 1 / LOTTO.ALL)))); }

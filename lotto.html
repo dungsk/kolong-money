@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>로또 계산기: 매주 사면 1등까지 몇 년 걸릴까</title>
+<meta name="description" content="버튼을 꾹 누르면 몇 년이 휙휙 지나가요. 쓴 돈, 딴 돈, 쌓인 꽝이 보이고 1등이 나올 때까지 건너뛸 수도 있어요.">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/lotto.html">
+<meta property="og:title" content="로또 계산기: 매주 사면 1등까지 몇 년 걸릴까"><meta property="og:description" content="버튼을 꾹 누르면 몇 년이 휙휙 지나가요. 쓴 돈, 딴 돈, 쌓인 꽝이 보이고 1등이 나올 때까지 건너뛸 수도 있어요."><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/lotto.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/img/lotto-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tool.css">
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/post.js"></script>
+<script type="module" src="js/lotto.js"></script>
+</head>
+<body class="save lotto" data-id="lotto">
+<header class="cage"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a><h1>로또 계산기</h1>
+<p id="say" role="status"></p>
+<button type="button" id="stage" aria-label="코롱이에게 말 걸기"><b id="cal"></b><img id="rider" src="sprites/main.webp" alt=""><span id="slips" aria-hidden="true"></span></button><p id="balls" aria-hidden="true"></p></div></header>
+<main class="in">
+<section class="till" aria-label="계산기">
+<p class="out"><span id="nowT">로또에 쓴 돈</span><b id="now"></b></p>
+<p id="gain"></p><p id="rest"></p>
+<button type="button" id="go">꾹 누르면 세월이 가요</button>
+<button type="button" id="jump">1등 나올 때까지 건너뛰기</button>
+<ul id="wins" aria-label="당첨 횟수"><li><b id="w1">0</b>1등</li><li><b id="w2">0</b>2등</li><li><b id="w3">0</b>3등</li><li><b id="w4">0</b>4등</li><li><b id="w5">0</b>5등</li><li><b id="w0">0</b>꽝</li></ul>
+<div class="knobs"><label for="lg">매주 사는 돈 <b id="lgP"></b></label><input type="range" id="lg" min="1" max="20" step="1" value="5"></div>
+<button type="button" id="send">내 로또 인생 보내기</button><button type="button" id="redo">처음부터</button>
+<p class="small">한 번 누르면 1년이 지나가요. 번호는 매주 진짜 추첨처럼 새로 뽑고, 1년은 52주로 쳤어요. 결과는 저장하지 않아요.</p>
+</section>
+<h2>매주 5,000원이면 1등까지 31,327년</h2>
+<p>여섯 숫자를 고르는 방법은 814만 5,060가지예요. 한 주에 다섯 장씩 사면 평균 31,327년에 한 번 1등이 나와요. 매머드가 살던 때부터 한 주도 안 빠지고 사야 만날까 말까 해요.</p>
+<p>10년을 꼬박 사면 2,600장이에요. 그 안에 1등이 나올 사람은 3,133명 중 한 명이고, 3등 안에 한 번이라도 드는 사람도 100명 중 7명쯤이에요.</p>
+<h2>절반은 돌려준다는데 왜 빈손일까</h2>
+<p>로또는 판 돈의 절반을 당첨금으로 줘요. 1,000원을 내면 평균 500원이 돌아오는 셈이에요. 그런데 그 500원 중에 240원은 1등, 40원은 2등 몫이에요. 1등과 2등을 못 만난 사람에게 돌아오는 건 1,000원에 220원이에요.</p>
+<p>나머지 절반은 복권기금과 판매점, 운영비로 가요. 그래서 많이 살수록 평균에 가까워지고, 평균은 늘 손해예요. 열 장을 사면 1등 확률이 열 배가 되는 건 맞아요. 814만분의 1이 81만분의 1이 되는 거예요.</p>
+<h2>그래도 한 장은 재밌다</h2>
+<p>토요일까지 두근거리는 값으로 1,000원이면 커피보다 싸요. 다만 투자는 아니에요. 잃어도 아무렇지 않은 돈까지만, 그리고 지난주에 잃은 걸 찾으려고 더 사기 시작하면 그만둘 때예요. 혼자 멈추기 어렵다면 <a href="https://www.kcgp.or.kr" rel="noopener">한국도박문제예방치유원</a>에 전화 1336으로 물어볼 수 있어요.</p>
+</main>
+<section class="quiz" id="quiz" data-right="2"><div class="in"><h2>로또를 매주 5,000원어치 산다. 1등이 나올 때까지 평균 얼마나 걸릴까?</h2><div class="picks"><button type="button" data-k="0">31년</button><button type="button" data-k="1">3,100년</button><button type="button" data-k="2">3만 1천 년</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">평균 31,327년이에요. 한 장이 1등일 확률이 814만 5,060분의 1이라, 한 주에 다섯 장으로는 162만 주가 넘게 걸려요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#claw"><b>인형 뽑기 한 판</b><span>이건 그래도 실력으로 뽑을 수 있어요</span></a><a class="next save" href="jar.html"><small>다음 글</small><b>적금 계산기: 연 5%인데 이자가 왜 이것밖에</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> 등수마다 맞히는 확률, 4등 5만 원과 5등 5,000원, 판 돈의 절반을 당첨금으로 쓰고 나머지를 1등 75%, 2등과 3등 12.5%씩 나누는 규칙은 <a href="https://www.dhlottery.co.kr/lt645/intro" rel="noopener">동행복권 로또6/45 소개</a>에서 봤어요. 1~3등 당첨금은 회차마다 달라서 이 규칙대로 한 장이 평균 얼마를 받는지 계산해 썼어요. 1등이 19억 5,216만 원, 2등이 5,423만 원, 3등이 143만 원쯤이에요. 세금은 <a href="https://www.dhlottery.co.kr/guide/wnrGuide" rel="noopener">당첨자 안내</a>대로 200만 원이 넘으면 22%, 3억 원이 넘는 부분은 33%를 뗐어요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man, loanMonthly, loanAfter, leaks, depositBack, quitRun, aptScore, bankInterest } from '../js/core.js';
+import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man, loanMonthly, loanAfter, leaks, depositBack, quitRun, aptScore, bankInterest, LOTTO, lottoNet, lottoRank, lottoPick, lottoWait } from '../js/core.js';
 
 const ARCADE = new URL('../../kolong-arcade/', import.meta.url), here = existsSync(new URL('kospi.js', ARCADE));
 const page = n => readFileSync(new URL(`../${n}.html`, import.meta.url), 'utf8');
@@ -94,4 +94,16 @@ test('the housing score page says what its own calculator says', () => {
 test('the savings page says what its own calculator says', () => {
   const w = n => `${Math.floor(n / 10000)}만 ${num(n % 10000)}원`, m = bankInterest({ put: 300000, rate: 5, months: 12 }), d = bankInterest({ put: 3600000, rate: 5, months: 12, once: true });
   has('jar', w(m.gross), w(m.net), w(d.net), '18만 원', (5 * .846).toFixed(2) + '%'); assert.equal(m.hoped, 180000); assert.ok(d.net / m.net > 1.8 && d.net / m.net < 2);
+});
+test('lottery: ranks, the odds of the official table, half of the sales paid out', () => {
+  const win = [1, 2, 3, 4, 5, 6]; assert.deepEqual([[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 7], [1, 2, 3, 4, 5, 8], [1, 2, 3, 4, 7, 8], [1, 2, 3, 7, 8, 9], [1, 2, 7, 8, 9, 10]].map(m => lottoRank(m, win, 7)), [1, 2, 3, 4, 5, 0]);
+  assert.deepEqual(LOTTO.WAYS.slice(1).map(w => Math.round(LOTTO.ALL / w)), [8145060, 1357510, 35724, 733, 45]);
+  assert.ok(Math.abs(LOTTO.WAYS.reduce((a, w, r) => a + w * LOTTO.PRIZE[r], 0) / LOTTO.ALL - 500) < 1e-6);
+  for (let i = 0; i < 200; i++) { const p = lottoPick(Math.random, 7); assert.equal(new Set(p).size, 7); assert.ok(p.every(x => x >= 1 && x <= 45)); }
+  assert.equal(lottoNet(2000000), 2000000); assert.equal(lottoNet(2e9), 1373000000); assert.ok(lottoWait(5, 0) >= 1 && lottoWait(5, .5) < lottoWait(5, .9) && lottoWait(10, .5) < lottoWait(5, .5));
+});
+test('the lottery page says what its own calculator says', () => {
+  const per = r => LOTTO.WAYS[r] * LOTTO.PRIZE[r] / LOTTO.ALL, man = n => num(Math.round(n / 1e4)), p1 = LOTTO.PRIZE[1];
+  has('lotto', num(Math.round(LOTTO.ALL / 5 / 52)) + '년', `${num(Math.round(LOTTO.ALL / 2600))}명 중`, `${Math.round(per(1) / 10) * 10}원은 1등`, `${Math.round(per(2) / 10) * 10}원은 2등`, `${Math.round((per(3) + per(4) + per(5)) / 10) * 10}원이에요`, `${Math.floor(p1 / 1e8)}억 ${man(p1 % 1e8)}만`, `${man(LOTTO.PRIZE[2])}만`, `${man(LOTTO.PRIZE[3])}만`);
+  assert.equal(Math.round(100 * (1 - Math.exp(-2600 * 235 / LOTTO.ALL))), 7); assert.ok(LOTTO.ALL / 5 > 1620000);
 });

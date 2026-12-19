@@ -139,3 +139,42 @@ export function signOdds(c, at, h) {
 }
 // picking n days blindly strays this far from the usual share 19 times out of 20
 export const luck = (n, share) => 2 * Math.sqrt(share * (1 - share) / n);
+// buy.html: real firms { a: first month, p: month-end closes, q: yearly reports }. Months are year * 12 + month - 1.
+export const riseOf = (f, m, h = 12) => f.p[m - f.a + h] / f.p[m - f.a] - 1;
+const take = (list, rnd) => list.splice(Math.floor(rnd() * list.length), 1)[0];
+const room = (f, m) => m - f.a >= 24 && m - f.a + 12 < f.p.length; // two years of chart before, one after
+const mix = (list, rnd) => { const from = [...list], out = []; while (from.length) out.push(take(from, rnd)); return out; };
+// picked by chance, never by how it turned out
+export function dealBooks(firms, rnd) {
+  const some = (kr, n) => { const pool = firms.filter(f => f.kr === kr && f.q.length); return Array.from({ length: n }, () => { const f = take(pool, rnd); return { f, q: f.q[Math.floor(rnd() * f.q.length)] }; }); };
+  return mix([...some(1, 2), ...some(0, 3)], rnd);
+}
+// one of the four at least doubled within the year, the other three stayed under +50%
+export function dealRocket(firms, rnd, used) {
+  const pool = mix(firms.filter(f => !used.includes(f.id)), rnd);
+  for (const f of pool) {
+    const when = []; for (let m = f.a; m - f.a + 12 < f.p.length; m++) if (room(f, m) && riseOf(f, m) >= 1) when.push(m);
+    if (!when.length) continue;
+    const m = when[Math.floor(rnd() * when.length)], rest = pool.filter(g => g !== f && room(g, m) && riseOf(g, m) < .5); if (rest.length < 3) continue;
+    const four = mix([f, ...rest.slice(0, 3)], rnd); return { m, four, hit: four.indexOf(f) };
+  }
+}
+export function dealDraw(firms, rnd) {
+  const pool = firms.filter(f => f.p.length > 36); return Array.from({ length: 3 }, () => { const f = take(pool, rnd); return { f, m: f.a + 24 + Math.floor(rnd() * (f.p.length - 36)) }; });
+}
+// in logs, so twice too high and half too low miss by the same
+export const drawScore = (mine, real) => Math.round(100 * Math.exp(-2.5 * mine.reduce((s, v, i) => s + Math.abs(Math.log(v / real[i])), 0) / mine.length));
+export function fillDraw(line) {
+  let last = -1, v = 1; const out = [...line];
+  for (let i = 0; i < out.length; i++) if (out[i] != null) { for (let k = last + 1; k < i; k++) out[k] = v + (out[i] - v) * (k - last) / (i - last); last = i; v = out[i]; }
+  return out.map((x, i) => i > last ? v : x);
+}
+export function bookStory(q, rise) {
+  const [was, now] = q[4].slice(-2), up = rise > 0 ? 'Up' : 'Down';
+  if (rise >= 1) return now < 0 ? 'redRocket' : 'rocket';
+  return rise <= -.5 ? 'crash' : (now < 0 ? 'red' : now > was ? 'more' : 'less') + up;
+}
+export function bigMoney(v, kr) { // kr: 100 million won, else a million dollars
+  const n = Math.abs(v), f = (x, d = x < 10) => (d ? Math.round(x * 10) / 10 : Math.round(x)).toLocaleString('ko-KR');
+  return (v < 0 ? '-' : '') + (kr ? n >= 10000 ? f(n / 10000) + '조' : f(n, 0) + '억' : n >= 100 ? f(n / 100) + '억' : f(n * 100, 0) + '만');
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>살까 말까: 진짜 장부 보고 1년 뒤 주가 맞히기</title>
+<meta name="description" content="이름을 가린 진짜 회사의 장부와 차트를 보고 1년 뒤 주가를 맞혀요. 삼성전자, 애플, 게임스톱까지 104개 회사">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/buy.html">
+<meta property="og:title" content="살까 말까: 진짜 장부 보고 1년 뒤 주가 맞히기"><meta property="og:description" content="이름을 가린 진짜 회사예요. 1,000만 원을 넣을까 말까?"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/buy.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/img/buy-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#123d31">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/buy.css">
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/buy.js"></script>
+</head>
+<body data-id="buy">
+<main id="front">
+<div id="cover">
+<p class="bar"><a href="../kolong/">‹ 평원</a><a href="./">돈 공부</a></p>
+<div id="label"><h1>살까 말까</h1><p>이름을 가린 진짜 회사예요. 장부를 보고 1년 뒤 주가를 맞혀 봐요.</p></div>
+<img id="dog" src="sprites/curious.webp" alt="">
+</div>
+<div id="tabs">
+<button type="button" data-game="book"><canvas aria-hidden="true"></canvas><b>장부 보고 살까 말까</b><span>3년 치 매출과 이익을 보고 1,000만 원을 걸어요</span><em></em></button>
+<button type="button" data-game="rocket"><canvas aria-hidden="true"></canvas><b>급등주 찾기</b><span>차트 넷 중 하나는 1년 뒤에 두 배가 됐어요</span><em></em></button>
+<button type="button" data-game="line"><canvas aria-hidden="true"></canvas><b>주가 그리기</b><span>앞으로 1년을 손가락으로 그어 봐요</span><em></em></button>
+</div>
+<article>
+<h2>좋은 회사면 오를까?</h2>
+<p>104개 회사의 장부 828번을 세어 봤어요. 장부가 나온 달 끝에 사서 1년을 들고 있으면 <b>63%</b>가 올랐어요.</p>
+<div class="duel"><p><span>순이익이 늘어난 회사</span><i style="width:62%"></i><b>62%</b></p><p><span>순이익이 줄어든 회사</span><i style="width:65%"></i><b>65%</b></p></div>
+<p>이익이 늘었는지만 보고 사면 아무거나 사는 것과 비슷했어요. 적자 낸 회사도 55%는 올랐고요. 좋은 소식은 장부가 나오기 전에 벌써 주가에 들어가 있을 때가 많아요.</p>
+<h2>싸 보이면 오를까?</h2>
+<p>PER은 주가가 1년 순이익의 몇 배인지 재는 숫자예요. 낮으면 싸다고들 해요. 그런데 오른 비율을 세어 보면 15배 밑은 60%, 15배에서 30배는 71%, 30배 위는 64%였어요. 싼 데는 싼 이유가 있을 때도 있어요.</p>
+<h2>이 숫자를 그대로 믿으면 안 되는 이유</h2>
+<p>여기 있는 회사는 지금도 이름이 알려진 곳이에요. 망해서 사라진 회사는 거의 빠져 있어서 실제보다 좋게 나왔을 거예요. 그리고 국내 회사는 두 해 치만 있어요.</p>
+</article>
+<footer>
+<p><b>어디서 가져왔냐면</b> 미국 회사 장부는 미국 증권거래위원회에 낸 그해 연간 보고서 숫자 그대로예요. 국내 회사 장부와 모든 주가는 야후 파이낸스에서 받았어요. 주가는 달마다 마지막 날 값이고, 주식을 쪼갠 건 맞춰 놨어요. 배당, 세금, 수수료, 환율은 뺐어요. 2026년 12월 20일에 확인했어요.</p>
+<p>문제는 무작위로 나와요. 급등주 찾기만 두 배 넘게 오른 회사를 하나 넣고 나머지 셋은 같은 달의 다른 회사에서 뽑아요.</p>
+<p>지난 일로 만든 놀이예요. 투자 권유가 아니에요.</p>
+<p><a href="./">돈 공부</a> <a href="chart.html">차트 점쟁이</a> <a href="../kolong-arcade/">코롱 오락실</a></p>
+</footer>
+</main>
+<main id="play" hidden>
+<header><button type="button" id="quit">그만</button><p id="round"></p><b id="cash"></b></header>
+<h2 id="ask"></h2>
+<div id="board"></div>
+<div id="word" role="status"></div>
+<div id="acts"></div>
+</main>
+<main id="end" hidden>
+<img id="endDog" alt=""><p id="endSay"></p><h2 id="endBig"></h2><p id="endVs"></p>
+<ul id="endList"></ul>
+<button type="button" id="again">한 판 더</button><button type="button" id="send">결과 보내기</button><button type="button" id="other">다른 게임</button>
+</main>
+</body>
+</html>

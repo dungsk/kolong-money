@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man, loanMonthly, loanAfter } from '../js/core.js';
+import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man, loanMonthly, loanAfter, leaks } from '../js/core.js';
 
 const ARCADE = new URL('../../kolong-arcade/', import.meta.url), here = existsSync(new URL('kospi.js', ARCADE));
 const page = n => readFileSync(new URL(`../${n}.html`, import.meta.url), 'utf8');
@@ -69,4 +69,9 @@ test('the loan page says what its own calculator says', () => {
   const m = loanMonthly(30000, 4, 30), five = loanAfter(30000, 4, 30, 60), y20 = loanMonthly(30000, 4, 20); let k = 1;
   while (loanAfter(30000, 4, 30, k).interest - loanAfter(30000, 4, 30, k - 1).interest > m / 2) k++;
   has('loan', man(m), man(m * 360), man(m * 360 - 30000), man(loanAfter(30000, 4, 30, 1).interest), k + '번째', `${Math.floor(k / 12)}년 ${k % 12}개월째`, man(five.paid), man(30000 - five.owed), man(five.interest), man(y20), man(y20 * 240 - 30000), man(loanMonthly(30000, 5, 30)));
+});
+test('the leak page says what its own calculator says', async () => {
+  const START = [...readFileSync(new URL('../js/leak.js', import.meta.url), 'utf8').matchAll(/n: '[^']+', won: (\d+), n0: (\d+)/g)].map(([, won, n]) => ({ won: +won, n: +n })), all = leaks(START).all;
+  assert.equal(START.length, 6); const y10 = grow(9, 3, 10)[10];
+  has('leak', `${Math.floor(all)}만 ${num(all * 10 % 10 * 1000)}원`, man(9), man(108), man(y10.paid), man(y10.total));
 });

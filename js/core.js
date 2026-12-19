@@ -59,6 +59,11 @@ export function loanAfter(loan, pct, years, months) {
   for (let i = 0; i < months; i++) { const t = owed * pct / 1200; interest += t; owed -= pay - t; }
   return { paid: pay * months, interest, owed };
 }
+// little costs that come back: [{won, n: times a month, shut}] in won, the sums in units of 10,000 won
+export function leaks(list) {
+  const sum = a => a.reduce((s, l) => s + l.won * l.n, 0) / 10000, all = sum(list), kept = sum(list.filter(l => l.shut));
+  return { all, kept, open: all - kept };
+}
 export function man(n) { // n is in units of 10,000 won
   const v = Math.round(n), eok = Math.floor(v / 10000), rest = v % 10000;
   return v ? [eok && eok + '억', rest && rest.toLocaleString('ko-KR') + '만'].filter(Boolean).join(' ') + ' 원' : '0원';

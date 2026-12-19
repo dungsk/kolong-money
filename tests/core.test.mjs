@@ -1,7 +1,7 @@
 // npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter } from '../js/core.js';
+import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks } from '../js/core.js';
 
 test('up and down by the same percent leaves less than before, and twice the move leaves much less', () => {
   const r = swing(10, 2); // 100 -> 110 -> 99, 100 -> 120 -> 96
@@ -61,4 +61,8 @@ test('a loan paid back evenly', () => {
   assert.equal(loanMonthly(1200, 0, 1), 100); assert.equal(loanMonthly(30000, 4, 30).toFixed(2), '143.22'); // annuity table: 0.00477415 a month
   const one = loanAfter(1000, 12, 1, 1); assert.equal(one.interest.toFixed(6), '10.000000'); assert.equal((one.paid - one.interest).toFixed(4), (1000 - one.owed).toFixed(4));
   assert.ok(Math.abs(loanAfter(30000, 4, 30, 360).owed) < 1e-6);
+});
+test('small leaks in a month, prices in won, the answer in units of 10,000 won', () => {
+  const list = [{ won: 4500, n: 20, shut: true }, { won: 20000, n: 4, shut: false }, { won: 3500, n: 0, shut: false }];
+  assert.deepEqual(leaks(list), { all: 17, kept: 9, open: 8 }); assert.deepEqual(leaks([]), { all: 0, kept: 0, open: 0 });
 });

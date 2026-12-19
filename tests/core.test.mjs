@@ -1,7 +1,7 @@
 // npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man } from '../js/core.js';
+import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf } from '../js/core.js';
 
 test('up and down by the same percent leaves less than before, and twice the move leaves much less', () => {
   const r = swing(10, 2); // 100 -> 110 -> 99, 100 -> 120 -> 96
@@ -48,4 +48,12 @@ test('the most a deposit may turn into monthly rent: the lower of 10% and the ba
 });
 test('money in words people say', () => {
   assert.equal(man(24968), '2억 4,968만 원'); assert.equal(man(10000), '1억 원'); assert.equal(man(437.5), '438만 원'); assert.equal(man(0), '0원');
+});
+test('what if I had bought back then, once or every month', () => {
+  const D = [20260130, 20260202, 20260203, 20260302, 20260303], C = [100, 50, 200, 100, 150];
+  const once = whatIf(C, D, 0, 100, false); // 1 share: 100, 50, 200, 100, 150
+  assert.equal(once.paid, 100); assert.equal(once.now, 150); assert.equal(once.peak, 2); assert.equal(once.peakWon, 100); assert.deepEqual(once.value, [100, 50, 200, 100, 150]);
+  const every = whatIf(C, D, 0, 100, true); // 1 share, then 2 more at 50, then 1 more at 100: 4 shares
+  assert.equal(every.paid, 300); assert.equal(every.now, 600); assert.deepEqual(every.put, [100, 200, 200, 300, 300]); assert.equal(every.value[2], 600); assert.equal(every.peak, 2);
+  const late = whatIf(C, D, 2, 100, false); assert.equal(late.now, 75); assert.equal(late.peakWon, 0); assert.equal(late.value.length, 3);
 });

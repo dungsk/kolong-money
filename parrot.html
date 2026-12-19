@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>껄무새 계산기: 그때 코스피를 샀으면 지금 얼마</title>
+<meta name="description" content="날짜와 금액을 고르면 실제 코스피로 지금 얼마인지 보여 주고, 껄무새가 살껄~ 하고 울어요.">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/parrot.html">
+<meta property="og:title" content="껄무새 계산기: 그때 코스피를 샀으면 지금 얼마"><meta property="og:description" content="날짜와 금액을 고르면 실제 코스피로 지금 얼마인지 보여 주고, 껄무새가 살껄~ 하고 울어요."><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/parrot.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/og.png">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/parrot.css">
+<script defer src="../kolong-arcade/kospi.js?v=13"></script>
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/post.js"></script>
+<script type="module" src="js/parrot.js"></script>
+</head>
+<body class="stock" data-id="parrot">
+<header class="cage"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a><h1>껄무새 계산기</h1>
+<p id="say" role="status"></p>
+<button type="button" id="bird" aria-label="껄무새 울리기"><img src="img/parrot-back.svg" alt=""><img class="dog" src="sprites/main.webp" alt=""><img src="img/parrot-front.svg" alt=""></button></div></header>
+<main class="in">
+<section class="till" aria-label="계산기">
+<label for="month"><b id="when"></b><span id="how"></span></label><input type="range" id="month">
+<div id="days" class="chips"><button type="button" data-day="low">바닥</button><button type="button" data-day="top">꼭대기</button><button type="button" data-day="first">12년 전</button><button type="button" data-day="any">아무 날</button></div>
+<div id="picks"><div class="seg" role="group" aria-label="금액"><button type="button" data-won="10">10만</button><button type="button" data-won="100">100만</button><button type="button" data-won="1000">1,000만</button></div><div class="seg" role="group" aria-label="사는 방법"><button type="button" data-how="once">한 번에</button><button type="button" data-how="every">매달</button></div></div>
+<p class="out"><span>지금</span><b id="now"></b></p><p id="gain"></p>
+<canvas id="line" role="img" aria-label="산 날부터 지금까지 내 돈의 크기"></canvas>
+<p class="marks"><span class="me">내 돈</span><span class="put">넣은 돈</span></p>
+<p id="sell"></p>
+<button type="button" id="send">껄무새 보내기</button>
+</section>
+<h2>껄무새 말은 93%가 맞다</h2>
+<p>2014년 9월 30일부터 세면 장이 열린 날은 3,000일이에요. 그중 2,801일은 그날 아무 생각 없이 샀어도 지금 본전 위예요. 93%죠. 뒤를 돌아보면 거의 언제나 "살껄"이 나오는 이유예요.</p>
+<h2>그런데 2020년에 물었다면</h2>
+<p>제일 쌌던 날은 2020년 3월 19일, 1,458이에요. 그날 샀으면 지금 3.5배예요. 하지만 코스피는 그날 하루에만 8% 떨어졌어요. 그 저녁에 똑같이 세어 보면 본전 위인 날은 그때까지 하루도 없었고요. 그때는 모두가 "팔껄"이라고 울었을 거예요.</p>
+<p>올해도 비슷해요. 2026년에 장이 열린 237일 중 지금 본전 위인 날은 38일뿐이에요. 제일 비쌌던 6월 22일에 샀다면 -43%고요.</p>
+<h2>껄무새가 안 알려 주는 것</h2>
+<p>껄무새는 늘 정답을 본 다음에 울어요. 바닥은 지나고 나서야 바닥이고, 꼭대기도 마찬가지예요. 위 버튼을 "매달"로 바꿔 보세요. 날짜를 어디로 옮겨도 결과가 덜 출렁여요. 맞히는 대신 나눠 사는 사람들이 노리는 게 그거예요.</p>
+</main>
+<section class="quiz" id="quiz" data-right="2"><div class="in"><h2>12년 중 아무 날이나 찍어 코스피를 샀다면, 2026년 12월 18일에 본전 위인 날은 몇 %일까?</h2><div class="picks"><button type="button" data-k="0">51%</button><button type="button" data-k="1">72%</button><button type="button" data-k="2">93%</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">93%예요. 다만 언제 묻느냐에 따라 답이 바뀌어요. 2020년 3월 19일 저녁에 물었다면 0%였어요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#stock"><b>어깨 걸어~ 한 판</b><span>껄 하지 말고 실제 캔들을 미리 맞혀 봐요</span></a><a class="next stock" href="split.html"><small>다음 글</small><b>한 번에 살까, 나눠서 살까</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> 코스피 하루 종가, 2014년 9월 30일부터 2026년 12월 18일까지. 네이버 금융에서 받아 한국거래소 자료와 맞춰 봤어요. 지수는 그대로 살 수 있는 상품이 아니고, 배당과 세금과 수수료는 뺐어요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

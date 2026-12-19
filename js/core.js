@@ -39,6 +39,18 @@ export function monthlyCost({ deposit, loan, loanRate, saveRate, rent }) {
 }
 // article 7-2 and its decree, article 9
 export const rentCap = (amount, baseRate) => amount * Math.min(10, baseRate + 2) / 1200;
+// Buying an index back then. closes, dates (yyyymmdd numbers): one entry per trading day, from: the day of the first purchase.
+// every: the same amount again on the first trading day of each later month. value and put have one entry per day since then.
+// peak: the day (counted from the purchase) with the largest profit. No dividends, taxes or fees.
+export function whatIf(closes, dates, from, amount, every) {
+  const value = [], put = []; let units = 0, paid = 0, peak = 0, peakWon = -Infinity;
+  for (let i = from; i < closes.length; i++) {
+    if (i === from || (every && Math.floor(dates[i] / 100) !== Math.floor(dates[i - 1] / 100))) { units += amount / closes[i]; paid += amount; }
+    value.push(units * closes[i]); put.push(paid);
+    if (value.at(-1) - paid > peakWon + 1e-9) { peakWon = value.at(-1) - paid; peak = i - from; }
+  }
+  return { paid, now: value.at(-1), value, put, peak, peakWon };
+}
 export function man(n) { // n is in units of 10,000 won
   const v = Math.round(n), eok = Math.floor(v / 10000), rest = v % 10000;
   return v ? [eok && eok + '억', rest && rest.toLocaleString('ko-KR') + '만'].filter(Boolean).join(' ') + ' 원' : '0원';

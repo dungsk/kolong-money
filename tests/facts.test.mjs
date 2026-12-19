@@ -34,6 +34,10 @@ test('KOSPI numbers in the articles match the data', { skip: !here && 'kolong-ar
   assert.equal(top, Math.max(...c)); assert.equal(K.at(-1)[0], 20261218);
   has('half', num(top), num(low), pct(top - low, top), '+' + Math.round(riseNeeded((1 - low / top) * 100)) + '%', num(end), Math.round(riseNeeded((1 - end / top) * 100)) + '%', ...[20, 30, 70].map(x => Math.round(riseNeeded(x)) + '%'));
 
+  const below = c.filter(x => x < end).length, year = K.filter(b => b[0] > 20260100), low12 = at(20200319);
+  assert.equal(c[low12], Math.min(...c));
+  has('parrot', num(c.length) + '일', num(below) + '일', pct(below, c.length), year.length + '일', year.filter(b => b[4] < end).length + '일', num(c[low12]), (end / c[low12]).toFixed(1) + '배', Math.round((1 - c[low12] / c[low12 - 1]) * 100) + '%', '-' + pct(top - end, top));
+
   const m = c.slice(1).map((x, i) => [x / c[i], i + 1]).sort((x, y) => y[0] - x[0]), good = m.slice(0, 10), bad = m.slice(-10), all = c.at(-1) / c[0] * 100;
   const without = s => Math.round(s.reduce((v, x) => v / x[0], all));
   for (const v of [Math.round(all), without(good), without(bad)]) assert.ok(page('tendays').includes(`data-v="${v}"`), 'tendays.html button ' + v);

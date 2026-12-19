@@ -1,7 +1,7 @@
 // npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf } from '../js/core.js';
+import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter } from '../js/core.js';
 
 test('up and down by the same percent leaves less than before, and twice the move leaves much less', () => {
   const r = swing(10, 2); // 100 -> 110 -> 99, 100 -> 120 -> 96
@@ -56,4 +56,9 @@ test('what if I had bought back then, once or every month', () => {
   const every = whatIf(C, D, 0, 100, true); // 1 share, then 2 more at 50, then 1 more at 100: 4 shares
   assert.equal(every.paid, 300); assert.equal(every.now, 600); assert.deepEqual(every.put, [100, 200, 200, 300, 300]); assert.equal(every.value[2], 600); assert.equal(every.peak, 2);
   const late = whatIf(C, D, 2, 100, false); assert.equal(late.now, 75); assert.equal(late.peakWon, 0); assert.equal(late.value.length, 3);
+});
+test('a loan paid back evenly', () => {
+  assert.equal(loanMonthly(1200, 0, 1), 100); assert.equal(loanMonthly(30000, 4, 30).toFixed(2), '143.22'); // annuity table: 0.00477415 a month
+  const one = loanAfter(1000, 12, 1, 1); assert.equal(one.interest.toFixed(6), '10.000000'); assert.equal((one.paid - one.interest).toFixed(4), (1000 - one.owed).toFixed(4));
+  assert.ok(Math.abs(loanAfter(30000, 4, 30, 360).owed) < 1e-6);
 });

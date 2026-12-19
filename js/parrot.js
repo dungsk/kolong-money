@@ -1,5 +1,6 @@
 // The "should have" parrot: what if I had bought KOSPI back then. The sums are in core.js, the closes in the arcade's kospi.js.
 import { whatIf, man } from './core.js';
+import { sender, picture } from './share.js';
 /* global KOSPI, count */
 const $ = id => document.getElementById(id), C = KOSPI.map(b => b[4]), D = KOSPI.map(b => b[0]);
 const num = n => Math.round(n).toLocaleString('ko-KR');
@@ -76,23 +77,13 @@ $('days').addEventListener('click', e => {
 $('bird').addEventListener('click', () => { const l = lines().filter(s => s !== last); talk(any(l)); squawk(); });
 new ResizeObserver(draw).observe($('line'));
 
-// ---------- a picture to send ----------
-const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-async function card() {
-  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 1080; c.height = 1350;
-  const t = (s, y, size, color, max = 980) => { g.font = `900 ${size}px 'Pretendard Variable',Pretendard,sans-serif`; const w = g.measureText(s).width; if (w > max) g.font = `900 ${size * max / w}px 'Pretendard Variable',Pretendard,sans-serif`; g.fillStyle = color; g.textAlign = 'center'; g.fillText(s, 540, y); };
-  g.fillStyle = '#d7263d'; g.fillRect(0, 0, 1080, 1350); g.fillStyle = '#ffd93b'; g.beginPath(); g.arc(540, 560, 400, 0, 7); g.fill();
-  const [back, dog, front] = await Promise.all(['img/parrot-back.svg', 'sprites/main.webp', 'img/parrot-front.svg'].map(load)), X = 220, Y = 210;
-  g.drawImage(back, X, Y, 640, 700); g.drawImage(dog, X + 95, Y + 110, 451, 512); g.drawImage(front, X, Y, 640, 700);
-  t(last, 140, 92, '#fff'); t(`${day(D[at])}${every ? `부터 매달 ${man(amount)}` : `에 ${man(amount)}`}`, 1020, 52, '#fff'); t(`지금 ${man(r.now)}`, 1150, 120, '#ffd93b'); t('껄무새 계산기, dungsk.github.io/kolong-money', 1270, 34, '#ffffffcc');
-  return new Promise(ok => c.toBlob(b => ok(new File([b], 'korong-parrot.png', { type: 'image/png' })), 'image/png'));
-}
-$('send').addEventListener('click', async () => {
-  const b = $('send'), text = `${day(D[at])}${every ? `부터 코스피를 매달 ${man(amount)}씩 샀으면` : `에 코스피를 ${man(amount)} 샀으면`} 지금 ${man(r.now)}. ${last}`, url = location.origin + location.pathname, back = () => setTimeout(() => { b.textContent = '껄무새 보내기'; }, 1800);
-  try {
-    const file = await card(), data = { text, url };
-    if (navigator.share) { if (navigator.canShare?.({ files: [file] })) data.files = [file]; await navigator.share(data); return; }
-    await navigator.clipboard.writeText(`${text}\n${url}`); b.textContent = '글을 복사했어요'; back();
-  } catch (e) { if (e.name !== 'AbortError') { b.textContent = '화면을 캡처해서 보내 주세요'; back(); } }
+sender($('send'), 'korong-parrot.png', {
+  text: () => `${day(D[at])}${every ? `부터 코스피를 매달 ${man(amount)}씩 샀으면` : `에 코스피를 ${man(amount)} 샀으면`} 지금 ${man(r.now)}. ${last}`,
+  paint: async (g, write) => {
+    g.fillStyle = '#d7263d'; g.fillRect(0, 0, 1080, 1350); g.fillStyle = '#ffd93b'; g.beginPath(); g.arc(540, 560, 400, 0, 7); g.fill();
+    const [back, dog, front] = await Promise.all(['img/parrot-back.svg', 'sprites/main.webp', 'img/parrot-front.svg'].map(picture)), X = 220, Y = 210;
+    g.drawImage(back, X, Y, 640, 700); g.drawImage(dog, X + 95, Y + 110, 451, 512); g.drawImage(front, X, Y, 640, 700);
+    write(last, 140, 92, '#fff'); write(`${day(D[at])}${every ? `부터 매달 ${man(amount)}` : `에 ${man(amount)}`}`, 1020, 52, '#fff'); write(`지금 ${man(r.now)}`, 1150, 120, '#ffd93b'); write('껄무새 계산기, dungsk.github.io/kolong-money', 1270, 34, '#ffffffcc');
+  },
 });
 show();

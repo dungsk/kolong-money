@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man } from '../js/core.js';
+import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man, loanMonthly, loanAfter } from '../js/core.js';
 
 const ARCADE = new URL('../../kolong-arcade/', import.meta.url), here = existsSync(new URL('kospi.js', ARCADE));
 const page = n => readFileSync(new URL(`../${n}.html`, import.meta.url), 'utf8');
@@ -64,4 +64,9 @@ test('every article has one question with one right answer, a source and a date'
     assert.match(h, /어디서 봤냐면/, f); assert.match(h, /확인한 날: \d{4}년/, f); assert.match(h, /투자 권유나 법률 상담이 아니에요/, f);
     assert.ok(page('index').includes(`href="${f}"`), 'index.html does not list ' + f);
   }
+});
+test('the loan page says what its own calculator says', () => {
+  const m = loanMonthly(30000, 4, 30), five = loanAfter(30000, 4, 30, 60), y20 = loanMonthly(30000, 4, 20); let k = 1;
+  while (loanAfter(30000, 4, 30, k).interest - loanAfter(30000, 4, 30, k - 1).interest > m / 2) k++;
+  has('loan', man(m), man(m * 360), man(m * 360 - 30000), man(loanAfter(30000, 4, 30, 1).interest), k + '번째', `${Math.floor(k / 12)}년 ${k % 12}개월째`, man(five.paid), man(30000 - five.owed), man(five.interest), man(y20), man(y20 * 240 - 30000), man(loanMonthly(30000, 5, 30)));
 });

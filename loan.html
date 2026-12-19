@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>영끌 계산기: 대출 이자와 한 달에 갚을 돈</title>
+<meta name="description" content="대출 금액과 금리를 넣으면 한 달에 갚을 돈과 남는 치킨 수를 알려 줘요. 무리하면 집이 코롱이를 깔고 앉아요.">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/loan.html">
+<meta property="og:title" content="영끌 계산기: 대출 이자와 한 달에 갚을 돈"><meta property="og:description" content="대출 금액과 금리를 넣으면 한 달에 갚을 돈과 남는 치킨 수를 알려 줘요. 무리하면 집이 코롱이를 깔고 앉아요."><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/loan.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/img/loan-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tool.css">
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/post.js"></script>
+<script type="module" src="js/loan.js"></script>
+</head>
+<body class="home" data-id="loan">
+<header class="cage"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a><h1>영끌 계산기</h1>
+<p id="say" role="status"></p>
+<button type="button" id="stage" aria-label="코롱이에게 말 걸기"><img id="home" src="img/house.svg" alt=""><img id="me" src="sprites/main.webp" alt=""></button></div></header>
+<main class="in">
+<section class="till" aria-label="계산기">
+<p class="out"><span>한 달</span><b id="now"></b></p>
+<div class="cut"><i id="pie"></i></div><p id="gain"></p><p id="rest"></p>
+<div class="knobs">
+<label for="ll">빌린 돈 <b id="llP"></b></label><input type="range" id="ll" min="3" max="100" step="1" value="30">
+<label for="lr">금리 <b id="lrP"></b></label><input type="range" id="lr" min="2" max="9" step="0.1" value="4">
+<label for="ly">갚는 기간 <b id="lyP"></b></label><input type="range" id="ly" min="5" max="40" step="5" value="30">
+<label for="ls">한 달 실수령 월급 <b id="lsP"></b></label><input type="range" id="ls" min="150" max="1500" step="10" value="320"></div>
+<div class="shock"><label for="lu">금리가 <b id="luP"></b> 오르면</label><input type="range" id="lu" min="0" max="4" step="0.1" value="1"><p id="moreV"></p></div>
+<button type="button" id="send">내 영끌 보내기</button>
+<p class="small">치킨은 한 마리 2만 5천 원으로 쳤어요. 넣은 값은 저장하지 않아요.</p>
+</section>
+<h2>3억을 빌리면 5억 넘게 갚는다</h2>
+<p>3억 원을 4%로 30년 빌려 매달 똑같이 갚으면 한 달에 143만 원이에요. 다 갚을 때까지 내는 돈은 5억 1,561만 원. 이자만 2억 1,561만 원이에요.</p>
+<h2>12년 동안은 이자가 더 크다</h2>
+<p>첫 달에 낸 143만 원 중 100만 원이 이자예요. 빚이 클 때라 이자도 제일 커요. 원금 몫이 이자보다 커지는 건 153번째 달, 12년 9개월째부터예요.</p>
+<p>그래서 5년 동안 8,593만 원을 내도 빚은 2,866만 원만 줄어요. 나머지 5,728만 원은 이자로 나갔어요.</p>
+<h2>집이 가벼워지는 손잡이</h2>
+<p>기간을 20년으로 줄이면 한 달에 182만 원으로 무거워지는 대신, 이자 합계는 1억 3,631만 원으로 확 줄어요. 거꾸로 금리가 5%로 오르면 같은 빚인데 한 달 161만 원이 돼요. 계약하기 전에 금리 손잡이를 한 번 올려 보고, 그래도 숨이 쉬어지는지 보세요.</p>
+</main>
+<section class="quiz" id="quiz" data-right="0"><div class="in"><h2>3억 원을 4%로 30년 빌려 매달 똑같이 갚는다. 5년 뒤 빚은 얼마나 줄어 있을까?</h2><div class="picks"><button type="button" data-k="0">약 2,900만 원</button><button type="button" data-k="1">약 5,000만 원</button><button type="button" data-k="2">약 8,600만 원</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">약 2,900만 원이에요. 5년 동안 8,593만 원을 냈지만 그중 5,728만 원이 이자였거든요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#house"><b>코롱이 임장 한 판</b><span>집에서 하자 셋을 찾고 계약서에서 함정을 찾아요</span></a><a class="next home" href="rent.html"><small>다음 글</small><b>전세랑 월세, 뭐가 싼지 한 달 값으로 재 보자</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> 따로 본 자료는 없고 공식으로 계산했어요. 매달 같은 금액을 갚는 방식(원리금균등)이고 금리는 끝까지 그대로라고 봤어요. 집 살 때 내는 세금, 중개보수, 관리비는 뺐어요. 얼마까지 빌릴 수 있는지는 규정과 소득에 따라 다르니 은행에 물어보세요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

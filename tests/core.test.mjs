@@ -1,7 +1,7 @@
 // npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks, depositBack, quitRun, aptScore, bankInterest, moneyType } from '../js/core.js';
+import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks, depositBack, quitRun, aptScore, bankInterest, moneyType, nagBill } from '../js/core.js';
 
 test('up and down by the same percent leaves less than before, and twice the move leaves much less', () => {
   const r = swing(10, 2); // 100 -> 110 -> 99, 100 -> 120 -> 96
@@ -90,4 +90,8 @@ test('the housing score, copied from annex 1 of the rules', () => {
 test('savings interest: the last month only stays a month', () => { // 1,000,000 a month at 5% for a year pays 325,000 before tax and 274,950 after it
   assert.deepEqual(bankInterest({ put: 1e6, rate: 5, months: 12 }), { gross: 325000, tax: 50050, net: 274950, paid: 12e6, hoped: 600000 });
   assert.equal(bankInterest({ put: 12e6, rate: 5, months: 12, once: true }).gross, 600000); assert.equal(bankInterest({ put: 1e6, rate: 12, months: 1 }).gross, 10000);
+});
+test('a nagging bill: the second time costs half as much more, and new year money comes off', () => {
+  const r = nagBill([{ price: 250000, n: 1 }, { price: 50000, n: 3 }], 100000); assert.deepEqual(r.costs, [250000, 200000]); assert.deepEqual([r.sum, r.extra, r.due], [450000, 50000, 350000]);
+  assert.equal(nagBill([], 50000).due, -50000);
 });

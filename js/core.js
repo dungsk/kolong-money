@@ -80,6 +80,11 @@ export function depositBack({ price, bank, prev, mine, at }) {
   const got = Math.max(0, Math.min(mine, price * at - bank - prev));
   return { got, lost: mine - got, need: (bank + prev + mine) / price };
 }
+// nagging by the line: [{price, n: how many times}] in won. Saying it again costs half as much more. gift: the new year money I already got
+export function nagBill(list, gift) {
+  const costs = list.map(l => l.price * (l.n + .5 * (l.n - 1))), sum = costs.reduce((a, c) => a + c, 0);
+  return { costs, sum, extra: list.reduce((a, l) => a + l.price * .5 * (l.n - 1), 0), gift, due: sum - gift };
+}
 // little costs that come back: [{won, n: times a month, shut}] in won, the sums in units of 10,000 won
 export function leaks(list) {
   const sum = a => a.reduce((s, l) => s + l.won * l.n, 0) / 10000, all = sum(list), kept = sum(list.filter(l => l.shut));

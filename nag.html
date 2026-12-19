@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>잔소리 계산서: 명절에 들은 말, 값을 매기면</title>
+<meta name="description" content="살쪘네 10만 원, 결혼은 언제 할래 25만 원. 들은 잔소리를 누르면 코롱이가 계산서를 뽑아 드려요">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/nag.html">
+<meta property="og:title" content="잔소리 계산서"><meta property="og:description" content="살쪘네 10만 원, 결혼은 언제 할래 25만 원. 들은 잔소리를 누르면 코롱이가 계산서를 뽑아 드려요"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/nag.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/img/nag-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/nag.css">
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/post.js"></script>
+<script type="module" src="js/nag.js"></script>
+</head>
+<body class="nag" data-id="nag">
+<header class="hol"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a><h1>잔소리 계산서</h1><p id="say" role="status">무슨 말 들었어요?</p><div id="dog"><img src="sprites/main.webp" alt=""><img class="gat" src="img/gat.svg" alt=""></div></div></header>
+<main class="in">
+<p class="ask" id="whoHead">누가 말했어요?</p><div id="who" role="group" aria-labelledby="whoHead"></div>
+<p class="ask" id="menuHead">들은 만큼 누르세요</p><div id="menu" role="group" aria-labelledby="menuHead"></div>
+<section id="paper" aria-label="계산서"><h2>계산서</h2><p id="empty">아직 들은 말이 없어요</p><ul id="lines"></ul>
+<p class="row" id="extra" hidden><span>했던 말 또 하기 할증</span><b id="extraP"></b></p><p class="row" id="sumRow"><span>합계</span><b id="sum"></b></p>
+<label for="gift"><span>받은 세뱃돈</span><b id="giftP"></b></label><input id="gift" type="range" min="0" max="50" step="1" value="0">
+<div id="dueBox"><p id="dueT"></p><b id="due"></b><p id="tip"></p></div><button type="button" id="send">계산서 보내기</button><button type="button" id="clear">처음부터</button></section>
+<button type="button" id="bar" aria-label="계산서 보기" hidden><img src="sprites/main.webp" alt=""><span id="barSay"></span><b id="barSum"></b></button>
+<h2>세뱃돈에는 세금이 있을까</h2>
+<p>명절에 받는 용돈은 세금을 안 매겨요. 다만 얼마까지라고 적힌 금액은 없고, 보통 세뱃돈이라고 볼 만한 만큼이어야 해요. 봉투에 천만 원이 들어 있으면 그건 세뱃돈이 아니라 증여예요.</p>
+<h2>큰돈은 10년을 묶어서 센다</h2>
+<p>부모님과 조부모님이 미성년자에게 주는 큰돈은 10년 동안 합쳐서 2,000만 원까지 세금이 없어요. 성인이 되면 5,000만 원이에요. 할머니가 1,500만 원, 아빠가 1,000만 원을 줬다면 둘을 더한 2,500만 원으로 봐서 500만 원에 세금이 붙어요.</p>
+<p>이모나 삼촌 같은 친척에게 받은 돈은 따로 세고, 10년에 1,000만 원까지예요.</p>
+</main>
+<section class="quiz" id="quiz" data-right="1"><div class="in"><h2>고등학생이 10년 동안 할머니와 아빠에게 세금 없이 받을 수 있는 큰돈은 합쳐서 얼마?</h2><div class="picks"><button type="button" data-k="0">1,000만 원</button><button type="button" data-k="1">2,000만 원</button><button type="button" data-k="2">5,000만 원</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">2,000만 원이에요. 사람마다가 아니라 부모님과 조부모님을 모두 더해서 세요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#smash"><b>다 박살내기 한 판</b><span>듣기 싫은 말을 직접 적어서 망치로 부숴요</span></a><a class="next save" href="jar.html"><small>다음 글</small><b>적금 계산기: 연 5%인데 이자가 왜 이것밖에</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> 잔소리 값은 코롱이가 마음대로 정했어요. 실제로 청구하면 혼나요. 세금 이야기는 <a href="https://files-scs.pstatic.net/2024/06/14/d1MYXUqKXu/%EA%B5%AD%EC%84%B8%EC%B2%AD%20%EC%83%81%EC%86%8D%C2%B7%EC%A6%9D%EC%97%AC%20%EC%84%B8%EA%B8%88%EC%83%81%EC%8B%9D%E2%85%A1.pdf">국세청 상속·증여 세금상식(2024)</a>과 <a href="https://www.pwc.com/kr/ko/insights/issue-brief/samilpwc_gift-tax-parent-child.pdf">삼일회계법인 자료</a>를 봤어요. 누른 말은 저장하지 않아요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

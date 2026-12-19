@@ -1,6 +1,6 @@
 // One article page: its toys, its one question, and one anonymous count.
 // KOSPI and INVEST come from the arcade (same site), so a number is never kept in two places.
-import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, addDays, korDate, ymd } from './core.js';
+import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, addDays, korDate, ymd, grow, yearsToDouble, feeLeft, worth, monthlyCost, man } from './core.js';
 /* global KOSPI, INVEST, count */
 const $ = id => document.getElementById(id);
 const page = document.body.dataset.id, num = n => Math.round(n).toLocaleString('ko-KR');
@@ -9,7 +9,7 @@ const onSlide = (id, fn) => { const i = $(id); i.addEventListener('input', () =>
 const dayName = d => { const s = String(d); return `${s.slice(0, 4)}년 ${+s.slice(4, 6)}월 ${+s.slice(6)}일`; };
 
 function bars(box, rows) { // rows: [name, value]
-  const max = Math.max(150, ...rows.map(r => r[1])), top = Math.max(...rows.map(r => r[1]));
+  const top = Math.max(...rows.map(r => r[1])), max = box.dataset.fit ? top || 1 : Math.max(150, top);
   if (box.children.length !== rows.length) box.replaceChildren(...rows.map(([n]) => el('div', {}, el('span', { textContent: n }), el('i', {}, el('em')), el('b'))));
   rows.forEach(([, v], i) => { const r = box.children[i]; r.className = v === top ? 'hot' : ''; r.querySelector('em').style.width = v / max * 100 + '%'; r.querySelector('b').textContent = num(v); });
 }
@@ -40,6 +40,35 @@ const PLAY = {
     const who = INVEST.RUNNERS.filter(r => !only || only.includes(r.id));
     Object.assign(s, { min: FIRST, max: c.length - DAYS - 1, step: 1 }); s.value = FIRST + 900;
     onSlide('rs', f => { $('rsD').textContent = dayName(KOSPI[f][0]); const r = INVEST.race(c, f, DAYS); bars($('rsB'), who.map(w => [w.name, r[w.id].at(-1)])); });
+  },
+  grow: () => {
+    const show = () => {
+      const m = +$('gm').value, p = +$('gp').value, y = +$('gy').value, r = grow(m, p, y), end = r[y];
+      $('gmP').textContent = man(m); $('gpP').textContent = p + '%'; $('gyP').textContent = y + '년';
+      $('gV').textContent = man(end.total); $('gN').textContent = `넣은 돈 ${man(end.paid)}, 불어난 돈 ${man(end.total - end.paid)}`;
+      $('gB').replaceChildren(...r.slice(1).map(v => { const c = el('i', {}, el('em')); c.style.height = v.total / end.total * 100 + '%'; c.firstChild.style.height = v.paid / v.total * 100 + '%'; return c; }));
+    };
+    for (const i of ['gm', 'gp', 'gy']) $(i).addEventListener('input', show); show();
+  },
+  double: () => onSlide('db', p => { $('dbP').textContent = p + '%'; $('dbV').textContent = (72 / p).toFixed(1) + '년'; $('dbT').textContent = `정확히 계산하면 ${yearsToDouble(p).toFixed(1)}년`; }),
+  fee: () => {
+    const show = () => { const f = +$('fe').value, y = +$('fy').value, left = feeLeft(f, y); $('feP').textContent = f + '%'; $('fyP').textContent = y + '년'; $('feV').textContent = `-${num(100 - left)}%`; $('feL').style.width = left + '%'; };
+    for (const i of ['fe', 'fy']) $(i).addEventListener('input', show); show();
+  },
+  cash: () => {
+    const show = () => { const p = +$('ca').value, y = +$('cy').value; $('caP').textContent = p + '%'; $('cyP').textContent = y + '년'; $('caV').textContent = man(worth(100, p, y)); };
+    for (const i of ['ca', 'cy']) $(i).addEventListener('input', show); show();
+  },
+  rent: box => {
+    const v = id => Math.max(0, +$(id).value || 0);
+    const show = () => {
+      const rates = { loanRate: v('rl'), saveRate: v('rs2') };
+      const a = monthlyCost({ deposit: v('ja'), loan: v('jl'), rent: 0, ...rates }), b = monthlyCost({ deposit: v('wa'), loan: 0, rent: v('wr'), ...rates }), gap = Math.abs(a - b);
+      $('rtB').replaceChildren(); bars($('rtB'), [['전세', a], ['월세', b]]);
+      $('rtV').textContent = gap < .5 ? '거의 똑같다' : `${a < b ? '전세' : '월세'}가 한 달 ${man(gap)} 싸다`;
+      for (const i of box.querySelectorAll('[data-read]')) i.textContent = man(v(i.dataset.read));
+    };
+    box.addEventListener('input', show); show();
   },
   chart: () => {
     const a = KOSPI.findIndex(b => b[0] === 20260130), z = KOSPI.findIndex(b => b[0] === 20261207), c = KOSPI.map(b => b[4]), r = INVEST.race(c, a, z - a);

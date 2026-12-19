@@ -1,7 +1,7 @@
 // npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard } from '../js/core.js';
+import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man } from '../js/core.js';
 
 test('up and down by the same percent leaves less than before, and twice the move leaves much less', () => {
   const r = swing(10, 2); // 100 -> 110 -> 99, 100 -> 120 -> 96
@@ -24,4 +24,28 @@ test('when to ask for a renewal: from 6 months before the end until 2 months bef
 test('a question kept for later carries everything the desk needs', () => {
   assert.deepEqual(quizCard({ id: 'flat', title: '제목', q: '왜?', a: '그래서', url: 'https://x/flat.html' }, '2026-12-20'),
     { key: 'money:flat', title: '제목', q: '왜?', a: '그래서', url: 'https://x/flat.html', at: '2026-12-20' });
+});
+test('saving the same amount every month grows slowly first and fast later', () => {
+  const r = grow(30, 5, 30); // end-of-month deposits, rate / 12 a month: the usual annuity table (155.28, 411.03, 832.26)
+  assert.equal(r.length, 31); assert.deepEqual(r[0], { paid: 0, total: 0 });
+  assert.equal(r[10].paid, 3600); assert.equal(Math.round(r[10].total), 4658); assert.equal(Math.round(r[20].total), 12331); assert.equal(Math.round(r[30].total), 24968);
+  assert.deepEqual(grow(10, 0, 1)[1], { paid: 120, total: 120 });
+});
+test('years until money doubles, and the rule of 72 stays close', () => {
+  assert.equal(yearsToDouble(100), 1); assert.equal(yearsToDouble(2).toFixed(1), '35.0'); assert.equal(yearsToDouble(6).toFixed(1), '11.9'); assert.equal(yearsToDouble(0), Infinity);
+});
+test('a yearly fee and rising prices both eat what is left', () => {
+  assert.equal(feeLeft(1, 1), 99); assert.equal(feeLeft(1, 30).toFixed(1), '74.0'); assert.equal(feeLeft(0, 30), 100);
+  assert.equal(worth(100, 100, 1), 50); assert.equal(worth(100, 0, 9), 100);
+});
+test('what a home costs a month: interest on the loan, interest given up on my own money, and the rent', () => {
+  assert.equal(monthlyCost({ deposit: 12000, loan: 6000, loanRate: 4, saveRate: 2, rent: 0 }), 30); // 20 + 10
+  assert.equal(monthlyCost({ deposit: 1200, loan: 0, loanRate: 4, saveRate: 3, rent: 50 }), 53);
+  assert.equal(monthlyCost({ deposit: 100, loan: 500, loanRate: 12, saveRate: 0, rent: 0 }), 1); // no loan beyond the deposit
+});
+test('the most a deposit may turn into monthly rent: the lower of 10% and the base rate + 2%', () => {
+  assert.equal(rentCap(12000, 3), 50); assert.equal(rentCap(12000, 9), 100);
+});
+test('money in words people say', () => {
+  assert.equal(man(24968), '2억 4,968만 원'); assert.equal(man(10000), '1억 원'); assert.equal(man(437.5), '438만 원'); assert.equal(man(0), '0원');
 });

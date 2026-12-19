@@ -23,5 +23,26 @@ export const shieldFrom = (moved, registered) => addDays(moved > registered ? mo
 // article 6(1), 6-3(1): 6 months to 2 months before the end. last is one day early on purpose, to be safe.
 export const noticeWindow = end => ({ from: monthsBefore(end, 6), last: addDays(monthsBefore(end, 2), -1) });
 
+// saving: the same amount at the end of every month, interest rate / 12 each month. one entry per year, 0 first
+export function grow(monthly, pct, years) {
+  const out = [{ paid: 0, total: 0 }]; let total = 0;
+  for (let m = 1; m <= years * 12; m++) { total = total * (1 + pct / 1200) + monthly; if (m % 12 === 0) out.push({ paid: monthly * m, total }); }
+  return out;
+}
+export const yearsToDouble = pct => Math.log(2) / Math.log(1 + pct / 100);
+export const feeLeft = (pct, years) => 100 * (1 - pct / 100) ** years;
+export const worth = (amount, pct, years) => amount / (1 + pct / 100) ** years;
+// a home's cost a month, everything in units of 10,000 won: loan interest + interest my own money would have earned + rent
+export function monthlyCost({ deposit, loan, loanRate, saveRate, rent }) {
+  const owed = Math.min(loan, deposit);
+  return (owed * loanRate + (deposit - owed) * saveRate) / 1200 + rent;
+}
+// article 7-2 and its decree, article 9
+export const rentCap = (amount, baseRate) => amount * Math.min(10, baseRate + 2) / 1200;
+export function man(n) { // n is in units of 10,000 won
+  const v = Math.round(n), eok = Math.floor(v / 10000), rest = v % 10000;
+  return v ? [eok && eok + '억', rest && rest.toLocaleString('ko-KR') + '만'].filter(Boolean).join(' ') + ' 원' : '0원';
+}
+
 // what the desk (kolong-desk) collects from localStorage 'kolong-quiz' and asks again 3 days later
 export const quizCard = (p, today) => ({ key: 'money:' + p.id, title: p.title, q: p.q, a: p.a, url: p.url, at: today });

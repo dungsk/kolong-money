@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>첫 10년은 원래 심심하다</title>
+<meta name="description" content="매달 똑같이 30만 원을 넣어도 마지막 10년에 느는 돈이 첫 10년의 2.7배예요. 연 5%로 쳤을 때요.">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/grow.html">
+<meta property="og:title" content="첫 10년은 원래 심심하다"><meta property="og:description" content="매달 똑같이 30만 원을 넣어도 마지막 10년에 느는 돈이 첫 10년의 2.7배예요. 연 5%로 쳤을 때요."><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/grow.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/og.png">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script defer src="../kolong-arcade/stat.js?v=9"></script>
+<script type="module" src="js/post.js"></script>
+</head>
+<body class="save" data-id="grow">
+<header class="top"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a>
+<div class="lead"><div><p class="big">2.7배</p><h1>첫 10년은 원래 심심하다</h1><p class="ans">매달 똑같이 30만 원을 넣어도 마지막 10년에 느는 돈이 첫 10년의 2.7배예요. 연 5%로 쳤을 때요.</p></div><img src="sprites/mung.webp" alt=""></div></div></header>
+<main class="in">
+<p>매달 30만 원씩 30년을 모은다고 해 볼게요. 10년마다 넣는 돈은 3,600만 원으로 똑같아요. 그런데 첫 10년에는 4,658만 원이 모이고, 마지막 10년에는 1억 2,637만 원이 늘어요.</p>
+<p>앞에서 붙은 이자에 또 이자가 붙어서 그래요. 이걸 복리라고 불러요. 뒤로 갈수록 이자가 나보다 열심히 일해요.</p>
+<div class="toy" data-play="grow"><label for="gm">매달 <b id="gmP"></b></label><input type="range" id="gm" min="5" max="200" step="5" value="30"><label for="gp">한 해에 <b id="gpP"></b></label><input type="range" id="gp" min="0" max="10" step="0.5" value="5"><label for="gy">모으는 기간 <b id="gyP"></b></label><input type="range" id="gy" min="1" max="40" value="30">
+<p class="huge"><b id="gV" class="two"></b><span id="gN"></span></p><div class="steps" id="gB" aria-hidden="true"></div><p class="key"><span>넣은 돈</span><span class="up">불어난 돈</span></p></div>
+<h2>그래서 처음이 제일 재미없다</h2>
+<p>3년쯤 모았는데 이자가 쥐꼬리라면 잘못하고 있는 게 아니에요. 원래 그때는 내가 넣은 돈이 거의 전부예요. 위에서 기간을 3년으로 줄여 보면 바로 보여요.</p>
+<h2>진짜 세상은 이렇게 매끈하지 않다</h2>
+<p>해마다 꼬박꼬박 5%를 주는 곳은 찾기 어려워요. 예금은 이자가 바뀌고, 주식은 마이너스인 해도 있어요. 이자에 붙는 세금도 여기서는 뺐어요. 숫자를 맞히는 계산기가 아니라 모양을 보는 계산기예요.</p>
+</main>
+<section class="quiz" id="quiz" data-right="1"><div class="in"><h2>매달 같은 돈을 30년 모으면 첫 10년이 심심한 까닭은?</h2><div class="picks"><button type="button" data-k="0">이자가 처음에는 낮아서</button><button type="button" data-k="1">이자가 붙을 돈이 아직 적어서</button><button type="button" data-k="2">처음에는 세금을 많이 내서</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">이자가 붙을 돈이 아직 적어서예요. 이자율은 내내 같아요. 쌓인 돈이 커질수록 같은 5%가 더 큰 돈이 돼요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#race"><b>투자법 달리기 한 판</b><span>여섯 마리 중 하나를 골라 실제 3년을 달려요</span></a><a class="next save" href="double.html"><small>다음 글</small><b>72를 이자로 나누면</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> 직접 계산했어요. 매달 말에 넣고, 한 해 이자율을 12로 나눠 달마다 붙였어요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

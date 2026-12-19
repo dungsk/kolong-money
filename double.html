@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>72를 이자로 나누면</title>
+<meta name="description" content="돈이 두 배가 되는 데 걸리는 햇수가 나와요. 6%면 12년, 3%면 24년이에요.">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/double.html">
+<meta property="og:title" content="72를 이자로 나누면"><meta property="og:description" content="돈이 두 배가 되는 데 걸리는 햇수가 나와요. 6%면 12년, 3%면 24년이에요."><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/double.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/og.png">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script defer src="../kolong-arcade/stat.js?v=9"></script>
+<script type="module" src="js/post.js"></script>
+</head>
+<body class="save" data-id="double">
+<header class="top"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a>
+<div class="lead"><div><p class="big">72</p><h1>72를 이자로 나누면</h1><p class="ans">돈이 두 배가 되는 데 걸리는 햇수가 나와요. 6%면 12년, 3%면 24년이에요.</p></div><img src="sprites/curious.webp" alt=""></div></div></header>
+<main class="in">
+<p>복리 계산은 머리로 하기 어려운데, 두 배가 되는 때만큼은 쉬워요. 72를 이자율로 나누면 끝이에요.</p>
+<div class="toy" data-play="double"><label for="db">한 해에 <b id="dbP"></b></label><input type="range" id="db" min="1" max="20" step="0.5" value="6"><p class="huge"><b id="dbV"></b><span>이면 두 배</span></p><p class="small" id="dbT"></p></div>
+<p>꼭 맞지는 않아요. 그래도 2%에서 15% 사이라면 차이가 한 해를 넘지 않아서 카페에서 얘기할 때는 충분해요.</p>
+<h2>빚에도 똑같이 통한다</h2>
+<p>한 해 18%짜리 빚을 안 갚고 두면 72 나누기 18, 4년 만에 두 배가 돼요. 이자율 높은 빚부터 갚으라는 말이 여기서 나와요. 5%를 주는 투자를 찾는 것보다 18%짜리 빚을 없애는 편이 확실해요.</p>
+<h2>물가에도 통한다</h2>
+<p>물가가 한 해에 3%씩 오르면 24년 뒤에는 값이 두 배예요. 같은 돈으로 절반만 살 수 있다는 말이고요.</p>
+</main>
+<section class="quiz" id="quiz" data-right="0"><div class="in"><h2>한 해 4%씩 불어나면 두 배가 되는 데 몇 년쯤 걸릴까?</h2><div class="picks"><button type="button" data-k="0">약 18년</button><button type="button" data-k="1">약 25년</button><button type="button" data-k="2">약 50년</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">약 18년이에요. 72 나누기 4는 18이에요. 정확히 계산해도 17.7년이라 거의 같아요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#stock"><b>어깨 걸어~ 한 판</b><span>실제 코스피 캔들을 보고 오를지 내릴지 맞혀요</span></a><a class="next save" href="fee.html"><small>다음 글</small><b>한 해 1%가 30년이면 26%</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> 직접 계산했어요. 정확한 햇수는 log 2를 log(1+이자율)로 나눈 값이에요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

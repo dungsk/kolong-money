@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { riseNeeded } from '../js/core.js';
+import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man } from '../js/core.js';
 
 const ARCADE = new URL('../../kolong-arcade/', import.meta.url), here = existsSync(new URL('kospi.js', ARCADE));
 const page = n => readFileSync(new URL(`../${n}.html`, import.meta.url), 'utf8');
@@ -39,6 +39,18 @@ test('KOSPI numbers in the articles match the data', { skip: !here && 'kolong-ar
   for (const v of [Math.round(all), without(good), without(bad)]) assert.ok(page('tendays').includes(`data-v="${v}"`), 'tendays.html button ' + v);
   const near = good.filter(g => bad.some(b => Math.abs(b[1] - g[1]) <= 10)).length, move = d => (Math.abs(c[at(d)] / c[at(d) - 1] - 1) * 100).toFixed(1) + '%';
   has('tendays', num(m.length) + '일', `${near}일은`, move(20260728), move(20260731), move(20260304), move(20260305));
+});
+
+test('numbers in the saving and rent articles come out of the same formulas as the toys', () => {
+  const g = grow(30, 5, 30), last = g[30].total - g[20].total;
+  has('grow', man(g[10].total), man(last), man(g[10].paid), (last / g[10].total).toFixed(1) + '배');
+  has('double', (72 / 6) + '년', (72 / 3) + '년', (72 / 18) + '년', yearsToDouble(4).toFixed(1) + '년');
+  for (let p = 2; p <= 15; p += .5) assert.ok(Math.abs(72 / p - yearsToDouble(p)) <= 1.01, `double.html says the gap stays within a year, not true at ${p}%`);
+  has('fee', `-${Math.round(100 - feeLeft(1, 30))}%`, `${Math.round(100 - feeLeft(.1, 30))}%만`);
+  const up = [...page('cash').matchAll(/20\d\d년<\/span>.*?<b>([\d.]+)%/g)].reduce((v, m) => v * (1 + m[1] / 100), 1); // the five yearly rates drawn on the page
+  has('cash', Math.round(100 / up) + '만 원', ((up - 1) * 100).toFixed(1) + '%'); assert.ok(worth(103, 2.1, 1) < 101);
+  const cap = rentCap(10000, 3.25) * 10000; assert.equal(cap, 437500); has('rent', '43만 7,500원', '5.25%', '3.25%');
+  has('rent', Math.round(monthlyCost({ deposit: 20000, loan: 0, loanRate: 0, saveRate: 2.5, rent: 0 })) + '만 원쯤');
 });
 
 test('every article has one question with one right answer, a source and a date', () => {

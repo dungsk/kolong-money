@@ -59,6 +59,11 @@ export function loanAfter(loan, pct, years, months) {
   for (let i = 0; i < months; i++) { const t = owed * pct / 1200; interest += t; owed -= pay - t; }
   return { paid: pay * months, interest, owed };
 }
+// a home sold at this share of its price. The bank and earlier tenants are paid before me. need: the share that has to come in before I lose nothing
+export function depositBack({ price, bank, prev, mine, at }) {
+  const got = Math.max(0, Math.min(mine, price * at - bank - prev));
+  return { got, lost: mine - got, need: (bank + prev + mine) / price };
+}
 // little costs that come back: [{won, n: times a month, shut}] in won, the sums in units of 10,000 won
 export function leaks(list) {
   const sum = a => a.reduce((s, l) => s + l.won * l.n, 0) / 10000, all = sum(list), kept = sum(list.filter(l => l.shut));

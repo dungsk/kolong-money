@@ -1,7 +1,7 @@
 // npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks, moneyType } from '../js/core.js';
+import { swing, riseNeeded, shieldFrom, noticeWindow, quizCard, grow, yearsToDouble, feeLeft, worth, monthlyCost, rentCap, man, whatIf, loanMonthly, loanAfter, leaks, depositBack, moneyType } from '../js/core.js';
 
 test('up and down by the same percent leaves less than before, and twice the move leaves much less', () => {
   const r = swing(10, 2); // 100 -> 110 -> 99, 100 -> 120 -> 96
@@ -71,4 +71,8 @@ test('nine answers, three for each side of me, make one of eight types', () => {
   assert.deepEqual(moneyType([1, 0, 0, 1, 0, 1, 0, 0, 1]), { id: 5, score: [2, 0, 2] }, 'calm, for myself, tomorrow');
   assert.equal(moneyType([1, 1, 1, 1, 1, 1, 1, 1, 1]).id, 7); const seen = new Set();
   for (let i = 0; i < 512; i++) seen.add(moneyType([...i.toString(2).padStart(9, '0')].map(Number)).id); assert.equal(seen.size, 8);
+});
+test('my deposit comes after the bank and the earlier tenants', () => {
+  const home = { price: 30000, bank: 10000, prev: 5000, mine: 10000 };
+  assert.deepEqual(depositBack({ ...home, at: 1 }), { got: 10000, lost: 0, need: 25000 / 30000 }); assert.equal(depositBack({ ...home, at: .7 }).got, 6000); assert.equal(depositBack({ ...home, at: .4 }).got, 0);
 });

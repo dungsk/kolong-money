@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>깡통 계산기: 내 전세 보증금은 돌려받을 수 있을까</title>
+<meta name="description" content="집값과 빚을 넣으면 집이 경매로 팔렸을 때 내 보증금이 얼마나 남는지 보여 줘요. 빚이 넘치면 코롱이가 깡통 위로 밀려 올라와요.">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/can.html">
+<meta property="og:title" content="깡통 계산기: 내 전세 보증금은 돌려받을 수 있을까"><meta property="og:description" content="집값과 빚을 넣으면 집이 경매로 팔렸을 때 내 보증금이 얼마나 남는지 보여 줘요. 빚이 넘치면 코롱이가 깡통 위로 밀려 올라와요."><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/can.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/img/can-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tool.css">
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/post.js"></script>
+<script type="module" src="js/can.js"></script>
+</head>
+<body class="home" data-id="can">
+<header class="cage"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a><h1>깡통 계산기</h1>
+<p id="say" role="status"></p>
+<button type="button" id="stage" aria-label="깡통 두드리기"><span id="tin"><i id="bB"></i><i id="bP"></i><i id="bM"><em></em></i><u id="cut"><b></b></u></span><img id="rider" src="sprites/main.webp" alt=""></button></div></header>
+<main class="in">
+<section class="till" aria-label="계산기">
+<p class="out"><span>받는 돈</span><b id="now"></b></p>
+<p id="gain"></p><p id="rest"></p>
+<div class="knobs">
+<label for="cp">집값 <b id="cpP"></b></label><input type="range" id="cp" min="5" max="150" step="1" value="30">
+<label for="cb"><span class="key k1"></span>은행이 먼저 받을 돈 <b id="cbP"></b></label><input type="range" id="cb" min="0" max="100" step="0.5" value="15">
+<label for="cv"><span class="key k2"></span>앞 세입자 보증금 <b id="cvP"></b></label><input type="range" id="cv" min="0" max="100" step="0.5" value="0">
+<label for="cm"><span class="key k3"></span>내 보증금 <b id="cmP"></b></label><input type="range" id="cm" min="0.5" max="100" step="0.5" value="12"></div>
+<div class="shock"><label for="cs">경매로 시세의 <b id="csP"></b>에 팔리면</label><input type="range" id="cs" min="40" max="100" step="1" value="80"></div>
+<button type="button" id="send">이 집 어때? 친구에게 물어보기</button>
+<p class="small">은행 칸에는 등기부 을구에 적힌 채권최고액을 넣어요. 넣은 값은 저장하지 않아요.</p>
+</section>
+<h2>집값보다 빚이 작은데도 돈을 잃는다</h2>
+<p>3억 원짜리 집에 은행 빚이 1억 5,000만 원 있어요. 여기에 1억 2,000만 원을 내고 전세로 들어가요. 다 더해도 2억 7,000만 원이라 집값 안에 들어와요.</p>
+<p>그런데 이 집이 경매로 넘어가 시세의 80%인 2억 4,000만 원에 팔렸어요. 은행이 먼저 1억 5,000만 원을 가져가고 남은 건 9,000만 원. 나는 3,000만 원을 못 받아요.</p>
+<h2>줄은 먼저 선 사람부터</h2>
+<p>집이 팔린 돈은 순서대로 나가요. 나보다 먼저 등기된 은행과 먼저 들어온 세입자가 앞줄이에요. 내 자리는 이사하고, 전입신고하고, 확정일자까지 받아야 생겨요. 그래서 이사한 날 바로 해요. <a href="movein.html">왜 바로 해야 하는지 1분 글</a>이 있어요.</p>
+<h2>칸에 넣을 숫자는 여기서 찾는다</h2>
+<p>은행 빚은 등기부 을구의 근저당에 있어요. 앞 세입자들의 보증금은 등기부에 안 나오는 경우가 많으니 집주인에게 확정일자 정보를 보여 달라고 하세요. 계약할 때 집주인이 알려 줘야 하는 내용이에요. 집값은 부르는 값 말고 실제로 거래된 값을 넣어요.</p>
+<p>등기부에 신탁 회사나 임차권등기가 보이면 계산할 것도 없이 멈춰요. 신탁된 집은 신탁 회사 동의가 먼저고, 임차권등기는 앞 세입자가 보증금을 다 못 받고 나갔다는 표시예요.</p>
+</main>
+<section class="quiz" id="quiz" data-right="1"><div class="in"><h2>3억 원짜리 집, 먼저 잡힌 은행 빚 1억 5,000만 원, 내 보증금 1억 2,000만 원. 경매로 2억 4,000만 원에 팔리면 내가 받는 돈은?</h2><div class="picks"><button type="button" data-k="0">1억 2,000만 원 전부</button><button type="button" data-k="1">9,000만 원</button><button type="button" data-k="2">한 푼도 없다</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">9,000만 원이에요. 2억 4,000만 원에서 은행이 먼저 1억 5,000만 원을 가져가거든요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#can"><b>깡통 감별사 한 판</b><span>집값과 빚을 보고 도장 찍을지 튈지 50초 안에 정해요</span></a><a class="next home" href="papers.html"><small>다음 글</small><b>계약서에서 네 줄만 보자</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> <a href="https://www.law.go.kr/법령/주택임대차보호법" rel="noopener">주택임대차보호법</a>(2026년 1월 2일 시행) 제3조의2, 제3조의7, 제8조. 임차권등기는 <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/629/5-2-1-5/parsed/content.view.html" rel="noopener">찾기쉬운 생활법령정보</a>, 신탁은 <a href="https://m.korea.kr/multi/mediaNewsView.do?newsId=148939915" rel="noopener">정책브리핑</a>. 받는 돈은 직접 계산했어요.</p><p>경매 비용과 집주인이 밀린 세금은 뺐으니 실제로는 더 적을 수 있어요. 보증금이 적은 세입자가 먼저 받는 몫(제8조)도 넣지 않았어요. 코롱이 표정은 재미로 정한 거예요. 계약 전에 전세보증보험에 들 수 있는 집인지 꼭 물어보세요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

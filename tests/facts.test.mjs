@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man, loanMonthly, loanAfter, leaks } from '../js/core.js';
+import { riseNeeded, grow, yearsToDouble, feeLeft, worth, rentCap, monthlyCost, man, loanMonthly, loanAfter, leaks, depositBack } from '../js/core.js';
 
 const ARCADE = new URL('../../kolong-arcade/', import.meta.url), here = existsSync(new URL('kospi.js', ARCADE));
 const page = n => readFileSync(new URL(`../${n}.html`, import.meta.url), 'utf8');
@@ -77,4 +77,8 @@ test('the leak page says what its own calculator says', async () => {
 });
 test('the type test: ten years from 500 to 1,000', () => {
   has('type', (100 * (2 ** (1 / 10) - 1)).toFixed(1) + '%', (72 / 10).toFixed(1));
+});
+test('the can page says what its own calculator says', () => {
+  const r = depositBack({ price: 30000, bank: 15000, prev: 0, mine: 12000, at: .8 });
+  has('can', man(27000), man(24000), man(r.got), man(r.lost)); assert.deepEqual([r.got, r.lost, r.need], [9000, 3000, .9]);
 });

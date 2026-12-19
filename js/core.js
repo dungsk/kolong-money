@@ -59,6 +59,11 @@ export function loanAfter(loan, pct, years, months) {
   for (let i = 0; i < months; i++) { const t = owed * pct / 1200; interest += t; owed -= pay - t; }
   return { paid: pay * months, interest, owed };
 }
+// a Korean savings account, simple interest, in won. once: all of it on the first day, else the same amount every month. hoped: the rate times everything put in
+export function bankInterest({ put, rate, months, once }) {
+  const gross = Math.floor(put * rate / 1200 * (once ? months : months * (months + 1) / 2)), tax = Math.round(gross * .154), paid = once ? put : put * months;
+  return { gross, tax, net: gross - tax, paid, hoped: paid * rate / 1200 * months };
+}
 // the score table of the housing supply rules, annex 1 (2024-12-18). home: full years without a home, -1 when the count has not started (under 30 and never married).
 // family: 0 to 6. save: 0 under 6 months, 1 under a year, then full years + 1. spouse: 0 none, 1 under a year, 2 under two, 3 two or more (half of it counts, 3 points at most)
 export function aptScore({ home, family, save, spouse }) {

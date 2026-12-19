@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>적금 계산기: 연 5%인데 이자가 왜 이것밖에</title>
+<meta name="description" content="다달이 넣는 돈과 이자율을 넣으면 세금까지 뗀 진짜 이자와 붕어빵 개수가 나와요. 기대한 이자와 나란히 놓고 보여 줘요.">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/jar.html">
+<meta property="og:title" content="적금 계산기: 연 5%인데 이자가 왜 이것밖에"><meta property="og:description" content="다달이 넣는 돈과 이자율을 넣으면 세금까지 뗀 진짜 이자와 붕어빵 개수가 나와요. 기대한 이자와 나란히 놓고 보여 줘요."><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/jar.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/img/jar-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tool.css">
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/post.js"></script>
+<script type="module" src="js/jar.js"></script>
+</head>
+<body class="save jar" data-id="jar">
+<header class="cage"><div class="in"><a class="back" href="./">‹ 코롱이 돈 공부</a><h1>적금 계산기</h1>
+<p id="say" role="status"></p>
+<button type="button" id="stage" aria-label="코롱이에게 말 걸기"><span id="pile" aria-hidden="true"><i><svg viewBox="0 0 100 62"><path d="M4 31C14 8 48 2 68 22L93 8Q88 31 95 55L68 41C48 60 14 54 4 31Z"/><path d="M30 14Q40 31 30 48M46 22l8 7M46 34l8 7M60 24l7 6" fill="none"/><circle cx="18" cy="26" r="3.4"/></svg></i></span><img id="rider" src="sprites/main.webp" alt=""></button></div></header>
+<main class="in">
+<section class="till" aria-label="계산기">
+<p class="out"><span id="nowT">손에 쥐는 이자</span><b id="now"></b></p>
+<p id="gain"></p><p id="rest"></p>
+<div class="seg" id="jk" role="group" aria-label="상품"><button type="button" data-v="0" aria-pressed="true">적금 (다달이)</button><button type="button" data-v="1">예금 (한 번에)</button></div>
+<div class="knobs">
+<label for="jm"><span id="jmT">한 달에 넣는 돈</span> <b id="jmP"></b></label><input type="range" id="jm" min="5" max="300" step="5" value="30">
+<label for="jr">1년 이자율 <b id="jrP"></b></label><input type="range" id="jr" min="0.5" max="12" step="0.1" value="5">
+<label for="jn">넣는 기간 <b id="jnP"></b></label><input type="range" id="jn" min="6" max="60" step="6" value="12"></div>
+<button type="button" id="send">내 붕어빵 보내기</button>
+<p class="small">붕어빵은 세 마리 2,000원으로 쳤어요. 넣은 값은 저장하지 않아요.</p>
+</section>
+<h2>5%는 첫 달 돈만 다 받는다</h2>
+<p>한 달에 30만 원씩 1년이면 360만 원이에요. 5%를 곱하면 18만 원이 떠오르는데, 통장에 찍히는 이자는 9만 7,500원이에요. 세금을 떼고 나면 8만 2,485원이 남아요.</p>
+<p>속은 게 아니에요. 첫 달에 넣은 30만 원은 열두 달을 지내지만, 마지막 달에 넣은 30만 원은 한 달만 지내요. 평균 여섯 달 반을 맡긴 셈이라 이자도 절반쯤이에요.</p>
+<h2>이자에서 15.4%를 먼저 떼어 간다</h2>
+<p>예금과 적금 이자에는 소득세 14%와 지방소득세 1.4%가 붙어요. 은행이 먼저 떼고 주기 때문에 따로 낼 일은 없어요. 5% 상품이면 손에 쥐는 건 4.23%예요.</p>
+<h2>그래도 적금이 이기는 자리</h2>
+<p>360만 원이 이미 있다면 예금이 나아요. 같은 5%라도 1년 이자가 15만 2,280원으로 적금의 두 배 가까이 돼요. 아직 없다면 적금이에요. 이자는 적어도, 1년 뒤에 360만 원이 생긴다는 게 진짜 이자예요.</p>
+<p>광고에 크게 적힌 숫자는 카드 쓰기, 앱 출석 같은 조건을 다 채웠을 때인 경우가 많아요. 조건 없이 주는 기본 이자율을 넣어 보고, 한 달에 얼마까지 넣을 수 있는지도 같이 보세요.</p>
+</main>
+<section class="quiz" id="quiz" data-right="0"><div class="in"><h2>연 5% 적금에 한 달 30만 원씩 1년을 넣었다. 세금 떼기 전 이자는?</h2><div class="picks"><button type="button" data-k="0">9만 7,500원</button><button type="button" data-k="1">18만 원</button><button type="button" data-k="2">36만 원</button></div>
+<div id="ansBox" role="status" hidden><p><b id="ansHead"></b> <span id="ansText">9만 7,500원이에요. 첫 달 돈은 열두 달, 마지막 달 돈은 한 달만 맡기니까 평균 여섯 달 반 치 이자만 붙어요.</span></p><button type="button" class="keep" id="keep">3일 뒤에 또 물어봐 줘</button><p class="small" id="keepNote" hidden></p></div></div></section>
+<section class="after"><div class="in"><a class="game" href="../kolong-arcade/#fat"><b>뚱뚱 코롱이 한 판</b><span>이자로 산 붕어빵, 코롱이가 다 받아먹어요</span></a><a class="next save" href="grow.html"><small>다음 글</small><b>첫 10년은 원래 심심하다</b></a></div></section>
+<div class="in src"><p><b>어디서 봤냐면</b> 이자는 매달 같은 날 넣고 단리로 붙는 보통 적금으로 계산했어요. 세율은 <a href="https://www.law.go.kr/법령/소득세법" rel="noopener">소득세법</a> 제129조의 이자소득 14%에 지방소득세 1.4%를 더한 값이에요. 은행마다 날짜를 세는 방법이 달라 몇 원씩 다를 수 있고, 비과세나 세금 우대 상품은 넣지 않았어요.</p><p>확인한 날: 2026년 12월 20일</p></div>
+<footer><p>코롱이 돈 공부는 공부하려고 만든 글이에요. 투자 권유나 법률 상담이 아니에요. 지난 기록이 앞으로도 똑같다는 뜻도 아니고요.</p><p><a href="./">전체 글</a> <a href="about.html">숫자를 만든 방법과 개인정보</a> <a href="../kolong-arcade/">코롱 오락실</a> <a href="../kolong/">코롱이 평원</a></p></footer>
+</body>
+</html>

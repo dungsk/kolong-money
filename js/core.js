@@ -178,3 +178,67 @@ export function bigMoney(v, kr) { // kr: 100 million won, else a million dollars
   const n = Math.abs(v), f = (x, d = x < 10) => (d ? Math.round(x * 10) / 10 : Math.round(x)).toLocaleString('ko-KR');
   return (v < 0 ? '-' : '') + (kr ? n >= 10000 ? f(n / 10000) + '조' : f(n, 0) + '억' : n >= 100 ? f(n / 100) + '억' : f(n * 100, 0) + '만');
 }
+// clone.html: a clone that invests by the habits found in someone's answers. Data: js/market.json, one card per firm and year, bought on June 30 and held for twelve months.
+// Each cue is where the firm stood among that year's firms, -1 (least) to 1 (most); a clone is one weight per cue.
+export const CUES = ['up', 'grow', 'gain', 'cheap', 'margin', 'debt', 'div', 'size'], EXAMS = { mock: [0, 7], real: [7, 15] }; // June 2011 to June 2018, June 2018 to June 2026
+export function openMarket(data, PICKS = 20) {
+  const dice = n => () => { n = n + 0x6d2b79f5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+  const path = (f, month, n) => { const [, , a, r] = data.firms[f], out = [1]; for (let k = 0; k < n; k++) out.push(out[k] * (1 + r[month - a + k] / 1000)); return out; };
+  const cards = data.cards.map(([f, y, sales, net, per, debt, div], i) => {
+    const past = path(f, y * 12, 12), end = past[12], [s0, s1] = sales.slice(-2), [n0, n1] = net.slice(-2), none = null; // unknown: counted as the middle
+    return { i, f, y, after: path(f, y * 12 + 12, 12), past: past.map(v => v / end), raw: [end, s1 / s0, (n1 - n0) / s0, per > 0 ? 1 / per : per === 0 ? 0 : none, n1 / s1, debt === -1 ? Infinity : debt < 0 ? none : debt, div, s1] };
+  });
+  const years = []; for (const c of cards) (years[c.y] ||= []).push(c);
+  for (const list of years) {
+    for (const c of list) c.x = [];
+    CUES.forEach((_, j) => { const known = list.filter(c => c.raw[j] !== null).sort((a, b) => a.raw[j] - b.raw[j]); for (const c of list) c.x[j] = 0; for (let a = 0, b; a < known.length; a = b) { for (b = a; b < known.length && known[b].raw[j] === known[a].raw[j];) b++; for (let k = a; k < b; k++) known[k].x[j] = (a + b) / known.length - 1; } });
+  }
+  const toss = dice(7), coin = cards.map(toss); // equals are separated by a fixed coin, not by the alphabet
+  const likes = (w, list) => { if (!w.some(v => v)) return list; const s = list.map(c => dot(w, c.x)); return list.map((_, i) => i).sort((a, b) => s[b] - s[a] || coin[list[a].i] - coin[list[b].i]).slice(0, PICKS).map(i => list[i]); }; // no habits at all: it buys everything
+  function hold(choose, from, to) { // equal parts every June 30, left alone for a year
+    const line = [1], bought = []; let fall = 0, top = 1;
+    for (let y = from; y < to; y++) { const l = choose(years[y]), v = line.at(-1); bought.push(...l); for (let m = 1; m <= 12; m++) { let s = 0; for (const c of l) s += c.after[m]; const now = v * s / l.length; line.push(now); top = Math.max(top, now); fall = Math.min(fall, now / top - 1); } }
+    return { line, fall, bought };
+  }
+  const named = c => ({ name: data.firms[c.f][0], what: data.firms[c.f][1], year: 2011 + c.y, rise: c.after[12] - 1 });
+  const exam = (w, from, to) => { const { line, fall, bought } = hold(l => likes(w, l), from, to); return { line, fall, picks: bought.map(named) }; };
+  function fit(rows) { // logistic, pulled toward "no habit" so that twenty answers cannot shout
+    const w = Array(CUES.length + 1).fill(0), step = 1.5 / (rows.length + 6);
+    for (let t = 0; t < 300; t++) { const g = w.map((v, j) => j < CUES.length ? 1.5 * v : 0); for (const [x, yes] of rows) { const e = 1 / (1 + Math.exp(-dot(w, x))) - yes; for (let j = 0; j < w.length; j++) g[j] += e * x[j]; } for (let j = 0; j < w.length; j++) w[j] -= step * g[j]; }
+    return w;
+  }
+  function learn(answers) { // [[card, bought?], ...]
+    const rows = answers.map(([i, yes]) => [[...cards[i].x, 1], yes ? 1 : 0]), yes = rows.filter(r => r[1]).length;
+    const hit = rows.filter((r, k) => (dot(fit(rows.filter((_, i) => i !== k)), r[0]) > 0) === !!r[1]).length, count = (j, s) => { const l = rows.filter(r => r[0][j] * s > .2); return [l.filter(r => r[1]).length, l.length]; };
+    const w = fit(rows).slice(0, -1), top = Math.max(.6, ...w.map(Math.abs)); // under .6 nothing is loud enough to be called a habit
+    return { w, habits: w.map(v => Math.round(v / top * 2) || 0), hit, same: Math.max(yes, rows.length - yes), n: rows.length, yes, tally: CUES.map((_, j) => ({ more: count(j, 1), less: count(j, -1) })) };
+  }
+  // of three cards drawn, the one that stands out most: a firm that is average in everything teaches nothing
+  // only from the years of the mock exam, so that nobody has seen a chart out of the sealed one
+  const lesson = cards.filter(c => c.y < EXAMS.mock[1]);
+  function deal(rnd, n, seen) {
+    const used = new Set(seen), firm = new Set(), out = [];
+    while (out.length < n) { const three = Array.from({ length: 3 }, () => lesson[Math.floor(rnd() * lesson.length)]).filter(c => !used.has(c.i) && !firm.has(c.f)).sort((a, b) => dot(b.x, b.x) - dot(a.x, a.x)); if (!three.length) continue; used.add(three[0].i); firm.add(three[0].f); out.push(three[0].i); }
+    return out;
+  }
+  // the same thousand for everybody. Working them out takes a phone seconds, so the two exams come ready in data.crowd; the test works them out again
+  const ranked = c => ({ ...c, rank: v => Math.min(1000, 1 + c.ends.filter(e => e > v).length), soFar: (y, v) => Math.min(1000, 1 + 10 * c.years[y].filter(e => e > v).length) });
+  function crowd(from, to) {
+    const ready = data.crowd?.[from + '-' + to]; if (ready) return ranked(ready);
+    const rnd = dice(20261220), bell = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()), lines = Array.from({ length: 1000 }, () => exam(CUES.map(bell), from, to).line);
+    const order = lines.map((_, i) => i).sort((a, b) => lines[b].at(-1) - lines[a].at(-1)), ends = order.map(i => lines[i].at(-1)), at = p => lines[0].map((_, m) => lines.map(l => l[m]).sort((a, b) => a - b)[p]);
+    const years = Array.from({ length: to - from }, (_, y) => lines.map(l => l[y * 12 + 12]).sort((a, b) => b - a).filter((_, i) => i % 10 === 5));
+    return ranked({ order, ends, low: at(100), mid: at(500), high: at(899), years });
+  }
+  const pairs = () => { const at = []; crowd(...EXAMS.real).order.forEach((i, r) => { at[i] = r + 1; }); return crowd(...EXAMS.mock).order.map(i => at[i]); }; // place in the sealed exam, by place in the mock
+  const name = i => data.firms[cards[i].f][4] + (2011 + cards[i].y), index = new Map(cards.map(c => [name(c.i), c.i])); // a name for a card that survives new data
+  return { exam, learn, deal, crowd, pairs, name, find: n => index.get(n), all: (from, to) => hold(l => l, from, to), cues: i => cards[i].x,
+    card: i => { const c = cards[i], [f, y, sales, net, per, debt, div] = data.cards[i]; return { name: data.firms[f][0], what: data.firms[f][1], year: 2011 + y, sales, net, per, debt, div, past: c.past }; } };
+}
+export function examStory({ mock, real, v, all, tries }) {
+  if (mock <= 200 && real <= 200) return 'both';
+  if (mock <= 200 && real > 500) return tries ? 'crammed' : 'faded';
+  if (mock > 500 && real <= 200) return 'late';
+  return real > 800 ? 'hard' : v < all ? 'under' : 'over';
+}

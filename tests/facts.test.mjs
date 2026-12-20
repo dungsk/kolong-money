@@ -58,7 +58,7 @@ test('numbers in the saving and rent articles come out of the same formulas as t
 });
 
 test('every article has one question with one right answer, a source and a date', () => {
-  for (const f of readdirSync(new URL('..', import.meta.url)).filter(f => f.endsWith('.html') && !/^(index|about|buy|clone)/.test(f))) {
+  for (const f of readdirSync(new URL('..', import.meta.url)).filter(f => f.endsWith('.html') && !/^(index|about|buy|clone|school)/.test(f))) {
     const h = page(f.slice(0, -5)), right = +h.match(/data-right="(\d)"/)[1];
     assert.equal(h.match(/data-k="/g).length, 3, f); assert.ok(right < 3, f);
     assert.match(h, /어디서 봤냐면/, f); assert.match(h, /확인한 날: \d{4}년/, f); assert.match(h, /투자 권유나 법률 상담이 아니에요/, f);

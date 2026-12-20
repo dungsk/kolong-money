@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>코롱 돈 학습지</title>
+<meta name="description" content="진짜 회사 장부와 등기부를 손으로 풀어요. 먼저 털려 보고, 틀린 것만 배우고, 잊을 때쯤 다시 풀어요">
+<link rel="canonical" href="https://dungsk.github.io/kolong-money/school.html">
+<meta property="og:title" content="코롱 돈 학습지"><meta property="og:description" content="너 사장한테 몇 문제나 털릴까? 등기부와 회사 장부, 여덟 문제"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-money/school.html"><meta property="og:image" content="https://dungsk.github.io/kolong-money/img/school-og.jpg">
+<link rel="icon" href="icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/school.css">
+<script defer src="../kolong-arcade/stat.js?v=7"></script>
+<script type="module" src="js/school.js"></script>
+</head>
+<body>
+<main id="cover" tabindex="-1">
+  <header><nav><a href="../kolong/">‹ 평원</a><a href="./">돈 공부</a></nav>
+    <h1>코롱 돈 학습지</h1><p id="lead"></p>
+    <button id="today" class="go" type="button"></button>
+    <div class="cast" aria-hidden="true"><img id="c1" alt=""><img id="c2" alt=""><img id="c3" alt=""></div>
+  </header>
+  <div class="shelf">
+    <section id="home" class="track"><div class="head"><h2>집 계약</h2><b></b></div><button class="exam" type="button"></button><ol></ol></section>
+    <section id="stock" class="track"><div class="head"><h2>회사 장부</h2><b></b></div><button class="exam" type="button"></button><ol></ol></section>
+  </div>
+  <footer>
+    <p>회사 장부와 주가는 진짜예요. 집 문제는 지어낸 집이지만 돈 받는 순서는 <a href="https://www.law.go.kr/법령/주택임대차보호법" rel="noopener">주택임대차보호법</a>대로 계산해요. 소액임차인 최우선변제는 문제에서 뺐어요.</p>
+    <p>취득세는 <a href="https://www.sejong.go.kr/life/sub04_1304.do" rel="noopener">세종시 안내</a>, DSR은 <a href="https://www.fsc.go.kr/no040101?cnId=2741" rel="noopener">금융위원회 카드뉴스</a>, 복비는 <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/649/2-2-2-17/parsed/content.view.html" rel="noopener">생활법령정보</a>에서 2026년 12월에 봤어요. 바뀔 수 있으니 진짜 계약 전에는 꼭 다시 확인하세요. 투자 권유나 법률 상담이 아니에요.</p>
+  </footer>
+</main>
+
+<main id="sheet" tabindex="-1" hidden>
+  <div class="bar"><button id="quit" type="button">‹ 그만</button><b id="what"></b><span id="dots" role="img"></span></div>
+  <h2 id="ask"></h2>
+  <div class="desk">
+    <section class="paper"><h3 id="paper"></h3><ol id="rows"></ol></section>
+    <section class="work"><div id="input"></div><p id="mark" role="status" hidden></p><ol id="steps"></ol><button id="next" class="go" type="button" hidden></button><button id="dunno" type="button">모르겠어</button></section>
+  </div>
+</main>
+
+<main id="done" tabindex="-1" hidden>
+  <div class="prize"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="78"/></svg><b id="seal"></b><img id="who" alt=""></div>
+  <h2 id="title"></h2><p id="say"></p>
+  <div id="real"><h3>이제 진짜로 해 보기</h3><a id="realGo" rel="noopener"></a><label><input id="did" type="checkbox"> 해 봤어</label></div>
+  <ol id="missed"></ol>
+  <button id="more" class="go" type="button"></button>
+  <button id="send" type="button">친구한테 내기 걸기</button>
+  <button id="back" type="button">표지로</button>
+</main>
+</body>
+</html>
